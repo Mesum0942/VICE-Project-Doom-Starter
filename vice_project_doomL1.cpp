@@ -10,29 +10,6 @@
 using namespace sf;
 using namespace std;
 
-// =====================================================================
-// NO GLOBAL VARIABLES in this file. Everything lives inside main()
-// and is given to the functions as parameters.
-//
-// Data tables (plain 2D float arrays, so no structs are needed):
-//
-//  enemies[i][...]
-//     0 = type (0 spiked crawler, 1 blue jumper, 2 flying insect)
-//     1 = x      2 = y      3 = speed x     4 = speed y
-//     5 = screen number where it lives
-//     6 = spawn time (seconds after level start)
-//     7 = state (0 waiting to spawn, 1 alive, 2 dead)
-//     8 = extra (jumper: wait timer, insect: flying height)
-//
-//  bullets[i][...]   0 = x, 1 = y, 2 = direction (+1/-1), 3 = active
-//  grenades[i][...]  0 = x, 1 = y, 2 = speed x, 3 = speed y,
-//                    4 = state (0 free, 1 flying, 2 exploding), 5 = timer
-//
-// Level tiles:  ' ' empty   '#' girder (solid)   'C' crumbling girder
-//               'H' ladder  'T' ladder top (solid, you can stand on it)
-// =====================================================================
-
-// ---------------------------------------------------------------------
 // SMALL HELPERS
 // ---------------------------------------------------------------------
 
