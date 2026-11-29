@@ -106,11 +106,11 @@ void tryJump(bool jumpPressed, bool &onGround, float &velocityY, const float jum
 		onGround = false;
 	}
 }
-void tryCrouch(bool crouchPressed, bool &onGround, float &player_x)
-{
-	if (crouchPressed && onGround){
-	
-	}
+void tryCrouch(bool &crouchPressed, bool &onGround, bool &crouching){
+	if (crouchPressed && onGround)
+		 crouching = true;
+	else
+	   crouching = false;
 }
 
 void player_gravity(char **lvl, float &velocityY, bool &onGround, const float gravity,const float terminal_Velocity, const float player_x, float &player_y,
@@ -165,11 +165,13 @@ void updateAttack(bool &attacking, int &attackFrame, Clock &attackClock , const 
 
 }
 // ANIMATION
-void updateAnimation(Sprite &sprite, Texture &standTex, Texture runTex[], Texture whipTex[], int &frame,
+void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[],Texture runTex[], Texture whipTex[], int &frame,
 					 Clock &animationClock, const float frameDuration,
-					 bool moving, bool facingRight, bool attacking, int attackFrame, float player_x, float player_y, int playerWidth){
+					 bool moving, bool facingRight, bool attacking, int attackFrame, bool &crouching, float player_x, float player_y, int playerWidth){
     if(attacking)
 	   sprite.setTexture(whipTex[attackFrame], true);
+	else if (crouching)
+          sprite.setTexture(crouchTex[frame]);
 	else if (moving){
 		if (animationClock.getElapsedTime().asSeconds() >= frameDuration){
 			frame = (frame + 1) % 4;
@@ -297,6 +299,7 @@ int main()
 		bool jumpPressed = false;
 		bool attackPressed = false;
 		bool crouchPressed = false;
+		bool crouching = false;
 		handleEvents(window, jumpPressed, attackPressed, crouchPressed);
 		handleMovement(player_x, horizontalSpeed, deltaTime, moving, facingRight, PlayerWidth);
 
@@ -309,12 +312,12 @@ int main()
 		startAttack(attackPressed, attacking, attackFrame, attackClock, currentWeapon);
 		updateAttack(attacking, attackFrame, attackClock, whipFrameDuration, whipFrames);
 		tryJump(jumpPressed, onGround, velocityY, jumpSpeed);
-		tryCrouch(crouchPressed, onGround, player_x);
+		tryCrouch(crouchPressed, onGround, crouching);
 
 		player_gravity(lvl, velocityY, onGround, gravity, terminal_Velocity, player_x, player_y,
 					   cell_size, PlayerHeight, PlayerWidth, height, width);
-		updateAnimation(PlayerSprite, standTex, runTex, whipTex, frame, animationClock,
-						animationFrameDuration, moving, facingRight, attacking, attackFrame, player_x, player_y, PlayerWidth );
+		updateAnimation(PlayerSprite, standTex, crouchTex, runTex, whipTex, frame, animationClock,
+						animationFrameDuration, moving, facingRight, attacking, attackFrame, crouching, player_x, player_y, PlayerWidth );
 		PlayerSprite.setPosition(player_x, player_y);
 
 		//Draw
