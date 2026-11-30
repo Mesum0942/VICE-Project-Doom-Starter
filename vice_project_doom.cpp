@@ -1,5 +1,7 @@
 #include <iostream>
 #include <string>
+#include <cstdlib>
+#include <ctime>
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include <SFML/Window.hpp>
@@ -28,6 +30,45 @@ void initLevel(char **lvl, const int height, const int width)
     for(int i = 10; i < 12 ; i++)
 	    lvl[i][12] = 'L';
 }
+void initialCrawler(float crawlerTime[], bool crawlerActive[], int CCount){
+	for(int i = 0; i < CCount; i++)
+		crawlerActive[i] = false;
+	for(int i = 0; i < CCount; i++)
+	   crawlerTime[i] = 1 + rand() % 5;
+
+}
+
+void updateCrawler(float crawlerX[], float crawlerY[], float crawlerBaseY[], float crawlerVX[], float crawlerVY[],
+                    float crawlerTime[], bool crawlerActive[], const int CCount, const float levelTime, const int screen_x){
+	
+	
+	for(int i = 0; i < CCount; i++){
+		if(!crawlerActive[i]){
+			if(levelTime >= crawlerTime[i]){
+				crawlerActive[i] = true;
+				bool fromRight = (rand() % 2 == 0);
+				crawlerX[i] = fromRight ? screen_x : -80;
+				crawlerVX[i] = fromRight ? -3 : 3;
+				crawlerBaseY[i] = 150 + rand() % 300;
+				crawlerY[i] = crawlerBaseY[i];
+				crawlerVY[i] = 3;
+			}
+			continue;
+		}
+		crawlerX[i] += crawlerVX[i];
+        crawlerY[i] += crawlerVY[i];
+
+		if(crawlerY[i] > crawlerBaseY[i] + 40 || crawlerY[i] < crawlerBaseY[i] - 40)
+		   crawlerVY[i] = -crawlerVY[i];
+		if(crawlerX[i] < -100 || crawlerX[i] > screen_x + 100){
+			crawlerActive[i] = false;
+			crawlerTime[i] = levelTime + 2 +rand()% 5;
+		} 
+	}
+}
+
+
+
 
 void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite, Sprite &ladderSprite,
 				   const int height, const int width, const int cell_size){
@@ -64,7 +105,6 @@ void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, 
 		{
 			if (ev.key.code == Keyboard::Escape)
 				window.close();
-
 			if (ev.key.code == Keyboard::Up || ev.key.code == Keyboard::W) 
 				jumpPressed = true;
 			if (ev.key.code == Keyboard::Space)
@@ -75,14 +115,11 @@ void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, 
 	}
 }
 
-void handleMovement(float &player_x, const float speed, const float deltaTime,
-					bool &moving, bool &facingRight,
-					const int PlayerWidth)
-{
+void handleMovement(float &player_x, const float speed, const float deltaTime, bool &moving, bool &facingRight,
+					const int PlayerWidth){
 	moving = false;
 
-	if (Keyboard::isKeyPressed(Keyboard::Left) || Keyboard::isKeyPressed(Keyboard::A))
-	{
+	if (Keyboard::isKeyPressed(Keyboard::Left) || Keyboard::isKeyPressed(Keyboard::A)){
 		player_x -= speed * deltaTime;
 		moving = true;
 		facingRight = false;
@@ -118,8 +155,7 @@ void player_gravity(char **lvl, float &velocityY, bool &onGround, const float gr
 
 	float newY = player_y + velocityY;
 
-	if (velocityY >= 0)
-	{
+	if (velocityY >= 0){
 		int feetRow = (int)(newY + Pheight) / cell_size;
 		int leftCol = (int)(player_x) / cell_size;
 		int midCol = (int)(player_x + Pwidth / 2) / cell_size;
@@ -262,8 +298,24 @@ int main()
 	for (int i = 0; i < 5; i++)
 		crouchTex[i].loadFromFile("Quinn_Hart_sprites/facing_right/row02_0"+ to_string(i + 1) + "_right.png");
 	
-	Texture enemy1Tex;	
-    enemy1Tex.loadFromFile("Data/enemy1.jpeg");
+		// enemy1 data
+	Texture crawlerTex;	
+    crawlerTex.loadFromFile("Data/crawler.png");
+	Sprite crawlerSprite;
+	crawlerSprite.setTexture(crawlerTex);
+	crawlerSprite. setScale(0.25f, 0.25f);
+
+	const int CCount = 4;
+	float crawlerX[CCount], crawlerY[CCount];
+	float crawlerBaseY[CCount];
+	float crawlerVX[CCount], crawlerVY[CCount];
+	float crawlerTime[CCount];
+	bool crawlerActive[CCount];
+	Clock levelClock;
+
+
+	initialCrawler(crawlerTime, crawlerActive, CCount);
+
 
 	Texture enemy2Tex;	
     enemy2Tex.loadFromFile("Data/enemy2.jpeg");
@@ -318,11 +370,22 @@ int main()
 					   cell_size, PlayerHeight, PlayerWidth, height, width);
 		updateAnimation(PlayerSprite, standTex, crouchTex, runTex, whipTex, frame, animationClock,
 						animationFrameDuration, moving, facingRight, attacking, attackFrame, crouching, player_x, player_y, PlayerWidth );
+		
+		float levelTime = levelClock.getElapsedTime(). asSeconds();
+	    updateCrawler(crawlerX, crawlerY, crawlerBaseY, crawlerVX, crawlerVY,crawlerTime, crawlerActive, CCount, levelTime, screen_x);
+				
 		PlayerSprite.setPosition(player_x, player_y);
 
 		//Draw
 		window.clear();
 		display_level(window, lvl, bgSprite, blockSprite, ladderSprite, height, width, cell_size);
+
+		for(int i = 0; i < CCount; i++){
+			if(crawlerActive[i]){
+				crawlerSprite.setPosition(crawlerX[i], crawlerY[i]);
+				window.draw(crawlerSprite);
+			}
+		}
 		window.draw(PlayerSprite);
         
 		
