@@ -9,8 +9,8 @@
 using namespace sf;
 using namespace std;
 
-int screen_x = 1136;
-int screen_y = 896;
+int screen_x = 1024;
+int screen_y = 768;
 
 // LEVEL
 void initLevel1S1(char **lvl, const int height, const int width)
@@ -21,40 +21,27 @@ void initLevel1S1(char **lvl, const int height, const int width)
 // Setting BackGround and Boxex of level 1
 //==============================================================================================
 void setLevel1Scr0(char **lvl, const int height, const int width){
-	for (int j = 0; j < 6; j++)
+	for (int j = 0; j <= 12; j++)
 		lvl[10][j] = '#'; 
-
-	for (int j = 7; j < 12; j++)
-		lvl[12][j] = '#';
-	for (int j = 13; j < 18; j++)
-		lvl[10][j] = '#';
-    
-    for(int i = 10; i < 12 ; i++)
-	    lvl[i][12] = 'L';
+    for (int j = 12; j < width; j++)
+		lvl[9][j] = '#';
+	
 }
 void setLevel1Scr1(char **lvl, const int height, const int width){
-	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#'; 
+	for (int j = 0; j <= 4; j++)
+		lvl[9][j] = '#'; 
 
-	for (int j = 9; j < 14; j++)
-		lvl[8][j] = '#';
-	for (int j = 13; j < 18; j++)
+	for (int j = 7; j <= 10; j++)
+		lvl[11][j] = '#';
+	for (int j = 12; j < width; j++)
 		lvl[10][j] = '#';
-    
-    for(int i = 10; i < 12 ; i++)
-	    lvl[i][12] = 'L';
 }
 void setLevel1Scr2(char **lvl, const int height, const int width){
-	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#'; 
+    for (int j = 0; j <= 2; j++)
+	   	lvl[10][j] = '#';
+    for (int j = 4; j < width; j++)
+	    lvl[9][j] = '#';
 
-	for (int j = 7; j < 12; j++)
-		lvl[10][j] = '#';
-	for (int j = 13; j < 18; j++)
-		lvl[10][j] = '#';
-    
-    for(int i = 10; i < 12 ; i++)
-	    lvl[i][12] = 'L';
 }
 void setLevel1Scr3(char **lvl, const int height, const int width){
 	for (int j = 0; j < 6; j++)
@@ -144,18 +131,17 @@ void clearLevel(char **lvl, const int height, const int width){
         for (int j = 0; j < width; j++)
             lvl[i][j] = ' ';
 }
-void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite, Sprite &ladderSprite,
+void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite,
 				   const int height, const int width, const int cell_size){
 	window.draw(bgSprite);
 	for (int i = 0; i < height; i++){
 		for (int j = 0; j < width; j++){
-			if (lvl[i][j] == '#'){
-				blockSprite.setPosition(j * cell_size, i * cell_size);
-				window.draw(blockSprite); 
-			}
-			if(lvl[i][j] == 'L'){
-				ladderSprite.setPosition(j * cell_size, i * cell_size);
-				window.draw(ladderSprite);
+			switch(lvl[i][j]){
+				case '#':
+				    window.draw(blockSprite);
+
+				break;
+				
 			}
 		}
 	}
@@ -178,8 +164,8 @@ void loadScreen(int currentScreen, char **lvl, const int height, const int width
 bool isSolid(char **lvl, int row, int col, const int height, const int width){
 	if (row < 0 || row >= height || col < 0 || col >= width || lvl[row][col] == ' ')
 		return false;
-	    return true;
-}
+	    return lvl[row][col] == '#';
+	}
 
 //input
 void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, bool &crouchPressed)
@@ -321,26 +307,27 @@ int main()
 
 	//level specifics
 	const int cell_size = 64;
-	const int height = 14;
-	const int width = 18;
+	const int height = 12;
+	const int width = 16;
 
 	//background and block
-	Texture bgTex, blockTexture, ladderTex;
-	Sprite bgSprite, blockSprite, ladderSprite;
+   const int numScreens = 3;
+   Texture bgTex[numScreens];
+   Texture blockTex;
+   Sprite bgSprite, blockSprite;
 
-	bgTex.loadFromFile("Data/bg_level1.png");
-	bgSprite.setTexture(bgTex);
-	bgSprite.setScale((float)screen_x / bgTex.getSize().x, (float)screen_y / bgTex.getSize().y);
-
-    blockTexture.loadFromFile("Data/girder.png");
-	blockSprite.setTexture(blockTexture);
-
-	ladderTex.loadFromFile("Data/ladder.png");
-	ladderSprite.setTexture(ladderTex);
+   for (int i = 0; i < numScreens; i++) {
+        string path = "Data/bgL1Scr" + to_string(i) + ".png";
+        bgTex[i].loadFromFile(path);
+    }
+    bgSprite.setTexture(bgTex[0]);   // start on screen 0
+    bgSprite.setScale((float)screen_x / bgTex[0].getSize().x, (float)screen_y / bgTex[0].getSize().y);
+	blockTex.loadFromFile("Data/block1.png");
+	blockSprite.setTexture(blockTex);
 
 	//music
 	Music lvlMusic;
-	lvlMusic.openFromFile("Data/mus.ogg");
+	//lvlMusic.openFromFile("Data/mus.ogg");
 	lvlMusic.setVolume(20);
 	lvlMusic.setLoop(true);
 	lvlMusic.play();
@@ -426,12 +413,12 @@ int main()
 		for (int j = 0; j < width; j++)
 			lvl[i][j] = ' ';
 
-	//initLevel(lvl, height, width);
-
-
 	// for screen change
 	int currentScreen = 0;
 	loadScreen(currentScreen, lvl, height, width);
+	bgSprite.setTexture(bgTex[currentScreen], true);
+    bgSprite.setScale((float)screen_x / bgTex[currentScreen].getSize().x,
+                  (float)screen_y / bgTex[currentScreen].getSize().y);
 
 
 	// main loop
@@ -455,15 +442,19 @@ int main()
 		//Updating
 
 		int direction = movingTowards(player_x, screen_x, PlayerWidth); // -1 means move to left screen, 1 means move to right screen, 0 means stay in current screen
-         if (direction == 1 && currentScreen < 5) {
-               currentScreen++;
-               player_x = 0;
-               loadScreen(currentScreen, lvl, height, width);
+        if (direction == 1 && currentScreen < 5) {
+            currentScreen++;
+            player_x = 0;
+            loadScreen(currentScreen, lvl, height, width);
+			bgSprite.setTexture(bgTex[currentScreen], true);
+			bgSprite.setScale((float)screen_x / bgTex[currentScreen].getSize().x, (float)screen_y / bgTex[currentScreen].getSize().y);
            }
-         else if (direction == -1 && currentScreen > 0) {
+         else if (direction == -1 && currentScreen > 0){
                 currentScreen--;
                 player_x = screen_x - PlayerWidth;
                 loadScreen(currentScreen, lvl, height, width);
+                bgSprite.setTexture(bgTex[currentScreen], true);
+                bgSprite.setScale((float)screen_x / bgTex[currentScreen].getSize().x, (float)screen_y / bgTex[currentScreen].getSize().y);
             }
 		startAttack(attackPressed, attacking, attackFrame, attackClock, currentWeapon);
 		updateAttack(attacking, attackFrame, attackClock, whipFrameDuration, whipFrames);
@@ -482,7 +473,7 @@ int main()
 
 		//Draw
 		window.clear();
-		display_level(window, lvl, bgSprite, blockSprite, ladderSprite, height, width, cell_size);
+		display_level(window, lvl, bgSprite, blockSprite, height, width, cell_size);
 
 		for(int i = 0; i < CCount; i++){
 			if(crawlerActive[i]){
