@@ -33,7 +33,7 @@ void setLevel1Scr1(char **lvl, const int height, const int width){
 
 	for (int j = 7; j <= 10; j++)
 		lvl[11][j] = '#';
-	for (int j = 12; j < width; j++)
+	for (int j = 11; j < width; j++)
 		lvl[10][j] = '#';
 }
 void setLevel1Scr2(char **lvl, const int height, const int width){
@@ -54,16 +54,15 @@ void setLevel1Scr3(char **lvl, const int height, const int width){
 		lvl[11][j] = '#';	
 }
 void setLevel1Scr4(char **lvl, const int height, const int width){
-	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#'; 
+	for(int j = 0; j < 3; j++)
+		lvl[11][j] = '#';
+	for(int j = 3; j <= 7; j++)
+		lvl[9][j] = '#';
+	lvl[10][8] = '#';	
+	lvl[9][9] = '#';
 
-	for (int j = 7; j < 12; j++)
-		lvl[6][j] = '#';
-	for (int j = 13; j < 18; j++)
+	for(int j = 11; j <= 13; j++)
 		lvl[10][j] = '#';
-    
-    for(int i = 10; i < 12 ; i++)
-	    lvl[i][12] = 'L';
 }
 void setLevel1Scr5(char **lvl, const int height, const int width){
 	for (int j = 0; j < 6; j++)
@@ -136,9 +135,9 @@ void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &b
 		for (int j = 0; j < width; j++){
 			switch(lvl[i][j]){
 				case '#':
+				    blockSprite.setPosition(j * cell_size, i * cell_size);
 				    window.draw(blockSprite);
-
-				break;
+				    break;
 				
 			}
 		}
@@ -309,7 +308,7 @@ int main()
 	const int width = 16;
 
 	//background and block
-   const int numScreens = 4;
+   const int numScreens = 5;
    Texture bgTex[numScreens];
    Texture blockTex;
    Sprite bgSprite, blockSprite;
