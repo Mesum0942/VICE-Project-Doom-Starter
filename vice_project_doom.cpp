@@ -66,7 +66,7 @@ void updateCrawler(float crawlerX[], float crawlerY[], float crawlerBaseY[], flo
 		} 
 	}
 }
-// Ye crawler ka code tha jo flying insect
+// Ye crawler ka 
 
 
 void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite, Sprite &ladderSprite,
