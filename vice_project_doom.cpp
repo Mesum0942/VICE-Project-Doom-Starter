@@ -44,16 +44,14 @@ void setLevel1Scr2(char **lvl, const int height, const int width){
 
 }
 void setLevel1Scr3(char **lvl, const int height, const int width){
-	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#'; 
-
-	for (int j = 7; j < 12; j++)
-		lvl[12][j] = '#';
-	for (int j = 13; j < 18; j++)
-		lvl[8][j] = '#';
-    
-    for(int i = 10; i < 12 ; i++)
-	    lvl[i][12] = 'L';
+	lvl[9][0] = '#';
+	lvl[9][1] = '#';
+	for(int j = 4; j <= 8; j++)
+		lvl[10][j] = '#';
+	for(int j = 7; j <= 10; j++)
+		lvl[9][j] = '#';
+	for(int j = 14; j < width; j++)
+		lvl[11][j] = '#';	
 }
 void setLevel1Scr4(char **lvl, const int height, const int width){
 	for (int j = 0; j < 6; j++)
@@ -311,7 +309,7 @@ int main()
 	const int width = 16;
 
 	//background and block
-   const int numScreens = 3;
+   const int numScreens = 4;
    Texture bgTex[numScreens];
    Texture blockTex;
    Sprite bgSprite, blockSprite;
