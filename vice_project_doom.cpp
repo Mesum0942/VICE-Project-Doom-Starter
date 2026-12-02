@@ -12,88 +12,178 @@ using namespace std;
 int screen_x = 1024;
 int screen_y = 768;
 
-// LEVEL
-void initLevel1S1(char **lvl, const int height, const int width)
-{
-	
-	
-}
-// Setting BackGround and Boxex of level 1
+// LEVEL 0
+// Setting BackGround and Boxex of level 0
 //==============================================================================================
-void setLevel1Scr0(char **lvl, const int height, const int width){
+void setLevel0Scr0(char **lvl, const int height, const int width)
+{
 	for (int j = 0; j <= 12; j++)
-		lvl[10][j] = '#'; 
-    for (int j = 12; j < width; j++)
+		lvl[10][j] = '#';
+	for (int j = 12; j < width; j++)
 		lvl[9][j] = '#';
-	
 }
-void setLevel1Scr1(char **lvl, const int height, const int width){
+void setLevel0Scr1(char **lvl, const int height, const int width)
+{
 	for (int j = 0; j <= 4; j++)
-		lvl[9][j] = '#'; 
+		lvl[9][j] = '#';
 
 	for (int j = 7; j <= 10; j++)
 		lvl[11][j] = '#';
 	for (int j = 11; j < width; j++)
 		lvl[10][j] = '#';
 }
-void setLevel1Scr2(char **lvl, const int height, const int width){
-    for (int j = 0; j <= 2; j++)
-	   	lvl[10][j] = '#';
-    for (int j = 4; j < width; j++)
-	    lvl[9][j] = '#';
-
+void setLevel0Scr2(char **lvl, const int height, const int width)
+{
+	for (int j = 0; j <= 2; j++)
+		lvl[10][j] = '#';
+	for (int j = 4; j < width; j++)
+		lvl[9][j] = '#';
 }
-void setLevel1Scr3(char **lvl, const int height, const int width){
+void setLevel0Scr3(char **lvl, const int height, const int width)
+{
 	lvl[9][0] = '#';
 	lvl[9][1] = '#';
-	for(int j = 4; j <= 8; j++)
+	for (int j = 4; j <= 8; j++)
 		lvl[10][j] = '#';
-	for(int j = 7; j <= 10; j++)
+	for (int j = 7; j <= 10; j++)
 		lvl[9][j] = '#';
-	for(int j = 14; j < width; j++)
-		lvl[11][j] = '#';	
-}
-void setLevel1Scr4(char **lvl, const int height, const int width){
-	for(int j = 0; j < 3; j++)
+	for (int j = 14; j < width; j++)
 		lvl[11][j] = '#';
-	for(int j = 3; j <= 7; j++)
+}
+void setLevel0Scr4(char **lvl, const int height, const int width)
+{
+	for (int j = 0; j < 3; j++)
+		lvl[11][j] = '#';
+	for (int j = 3; j <= 7; j++)
 		lvl[9][j] = '#';
-	lvl[10][8] = '#';	
+	lvl[10][8] = '#';
 	lvl[9][9] = '#';
 
-	for(int j = 11; j <= 13; j++)
+	for (int j = 11; j <= 13; j++)
 		lvl[10][j] = '#';
 }
-void setLevel1Scr5(char **lvl, const int height, const int width){
+void setLevel0Scr5(char **lvl, const int height, const int width)
+{
 	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#'; 
+		lvl[6][j] = '#';
 
 	for (int j = 7; j < 12; j++)
-		lvl[12][j] = '#';
-	for (int j = 13; j < 18; j++)
+		lvl[11][j] = '#';
+	for (int j = 13; j < width; j++)
 		lvl[10][j] = '#';
-    
-    for(int i = 10; i < 12 ; i++)
-	    lvl[i][10] = 'L';
+
+	for (int i = 10; i < 12; i++)
+		lvl[i][10] = 'L';
+}
+void setLevel0Scr6(char **lvl, const int height, const int width)
+{
+	for (int j = 0; j < 6; j++)
+		lvl[6][j] = '#';
+
+	for (int j = 7; j < 12; j++)
+		lvl[11][j] = '#';
+	for (int j = 13; j < width; j++)
+		lvl[10][j] = '#';
+
+	for (int i = 10; i < 12; i++)
+		lvl[i][10] = 'L';
+}
+//==============================================================================================
+// Setting BackGround and Boxes of level 1
+//==============================================================================================
+void setLevel1Scr0(char **lvl, const int height, const int width)
+{
+	for (int j = 0; j <= 12; j++)
+		lvl[10][j] = '#';
+	for (int j = 12; j < width; j++)
+		lvl[9][j] = '#';
+}
+void setLevel1Scr1(char **lvl, const int height, const int width)
+{
+	for (int j = 0; j <= 4; j++)
+		lvl[9][j] = '#';
+
+	for (int j = 7; j <= 10; j++)
+		lvl[11][j] = '#';
+	for (int j = 11; j < width; j++)
+		lvl[10][j] = '#';
+}
+void setLevel1Scr2(char **lvl, const int height, const int width)
+{
+	for (int j = 0; j <= 2; j++)
+		lvl[10][j] = '#';
+	for (int j = 4; j < width; j++)
+		lvl[9][j] = '#';
+}
+void setLevel1Scr3(char **lvl, const int height, const int width)
+{
+	lvl[9][0] = '#';
+	lvl[9][1] = '#';
+	for (int j = 4; j <= 8; j++)
+		lvl[10][j] = '#';
+	for (int j = 7; j <= 10; j++)
+		lvl[9][j] = '#';
+	for (int j = 14; j < width; j++)
+		lvl[11][j] = '#';
+}
+void setLevel1Scr4(char **lvl, const int height, const int width)
+{
+	for (int j = 0; j < 3; j++)
+		lvl[11][j] = '#';
+	for (int j = 3; j <= 7; j++)
+		lvl[9][j] = '#';
+	lvl[10][8] = '#';
+	lvl[9][9] = '#';
+
+	for (int j = 11; j <= 13; j++)
+		lvl[10][j] = '#';
+}
+void setLevel1Scr5(char **lvl, const int height, const int width)
+{
+	for (int j = 0; j < 6; j++)
+		lvl[6][j] = '#';
+
+	for (int j = 7; j < 12; j++)
+		lvl[11][j] = '#';
+	for (int j = 13; j < width; j++)
+		lvl[10][j] = '#';
+
+	for (int i = 10; i < 12; i++)
+		lvl[i][10] = 'L';
+}
+void setLevel1Scr6(char **lvl, const int height, const int width)
+{
+	for (int j = 0; j < 6; j++)
+		lvl[6][j] = '#';
+
+	for (int j = 7; j < 12; j++)
+		lvl[11][j] = '#';
+	for (int j = 13; j < width; j++)
+		lvl[10][j] = '#';
+
+	for (int i = 10; i < 12; i++)
+		lvl[i][10] = 'L';
 }
 //==============================================================================================
 
-
-void initialCrawler(float crawlerTime[], bool crawlerActive[], int CCount){
-	for(int i = 0; i < CCount; i++)
+void initialCrawler(float crawlerTime[], bool crawlerActive[], int CCount)
+{
+	for (int i = 0; i < CCount; i++)
 		crawlerActive[i] = false;
-	for(int i = 0; i < CCount; i++)
-	   crawlerTime[i] = 1 + rand() % 5;
-
+	for (int i = 0; i < CCount; i++)
+		crawlerTime[i] = 1 + rand() % 5;
 }
 
 void updateCrawler(float crawlerX[], float crawlerY[], float crawlerBaseY[], float crawlerVX[], float crawlerVY[],
-                    float crawlerTime[], bool crawlerActive[], const int CCount, const float levelTime, const int screen_x){
-	
-	
-	for(int i = 0; i < CCount; i++){
-		if(!crawlerActive[i]){
-			if(levelTime >= crawlerTime[i]){
+				   float crawlerTime[], bool crawlerActive[], const int CCount, const float levelTime, const int screen_x)
+{
+
+	for (int i = 0; i < CCount; i++)
+	{
+		if (!crawlerActive[i])
+		{
+			if (levelTime >= crawlerTime[i])
+			{
 				crawlerActive[i] = true;
 				bool fromRight = (rand() % 2 == 0);
 				crawlerX[i] = fromRight ? screen_x : -80;
@@ -105,66 +195,131 @@ void updateCrawler(float crawlerX[], float crawlerY[], float crawlerBaseY[], flo
 			continue;
 		}
 		crawlerX[i] += crawlerVX[i];
-        crawlerY[i] += crawlerVY[i];
+		crawlerY[i] += crawlerVY[i];
 
-		if(crawlerY[i] > crawlerBaseY[i] + 40 || crawlerY[i] < crawlerBaseY[i] - 40)
-		   crawlerVY[i] = -crawlerVY[i];
-		if(crawlerX[i] < -100 || crawlerX[i] > screen_x + 100){
+		if (crawlerY[i] > crawlerBaseY[i] + 40 || crawlerY[i] < crawlerBaseY[i] - 40)
+			crawlerVY[i] = -crawlerVY[i];
+		if (crawlerX[i] < -100 || crawlerX[i] > screen_x + 100)
+		{
 			crawlerActive[i] = false;
-			crawlerTime[i] = levelTime + 2 +rand()% 5;
-		} 
-	}
-}
-
-int movingTowards(float &player_x, const int screen_x, const int PlayerWidth){
-	
-	if(screen_x - (player_x + PlayerWidth) < 0 ) return 1;        // means move to right side screen
-	else if(player_x  < 0) return -1;  // means move to left screen
-	else return 0;                    // means stay in current screen
-
-}
-void clearLevel(char **lvl, const int height, const int width){
-    for (int i = 0; i < height; i++)
-        for (int j = 0; j < width; j++)
-            lvl[i][j] = ' ';
-}
-void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite,
-				   const int height, const int width, const int cell_size){
-	window.draw(bgSprite);
-	for (int i = 0; i < height; i++){
-		for (int j = 0; j < width; j++){
-			switch(lvl[i][j]){
-				case '#':
-				    blockSprite.setPosition(j * cell_size, i * cell_size);
-				    window.draw(blockSprite);
-				    break;
-				
-			}
+			crawlerTime[i] = levelTime + 2 + rand() % 5;
 		}
 	}
 }
 
-void loadScreen(int currentScreen, char **lvl, const int height, const int width){
-    clearLevel(lvl, height, width);   // reset everything to ' '
-    switch(currentScreen){
-        case 0: setLevel1Scr0(lvl, height, width); break;
-        case 1: setLevel1Scr1(lvl, height, width); break;
-        case 2: setLevel1Scr2(lvl, height, width); break;
-        case 3: setLevel1Scr3(lvl, height, width); break;
-        case 4: setLevel1Scr4(lvl, height, width); break;
-        case 5: setLevel1Scr5(lvl, height, width); break;
-    }
+int movingTowards(float &player_x, const int screen_x, const int PlayerWidth)
+{
+
+	if (screen_x - (player_x + PlayerWidth) < 0)
+		return 1; // means move to right side screen
+	else if (player_x < 0)
+		return -1; // means move to left screen
+	else
+		return 0; // means stay in current screen
+}
+void clearLevel(char **lvl, const int height, const int width)
+{
+	for (int i = 0; i < height; i++)
+		for (int j = 0; j < width; j++)
+			lvl[i][j] = ' ';
+}
+void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite,
+				   const int height, const int width, const int cell_size)
+{
+	window.draw(bgSprite);
+	for (int i = 0; i < height; i++)
+	{
+		for (int j = 0; j < width; j++)
+		{
+			switch (lvl[i][j])
+			{
+			case '#':
+				blockSprite.setPosition(j * cell_size, i * cell_size);
+				window.draw(blockSprite);
+				break;
+			}
+		}
+	}
+}
+void loadScreen(int level, int currentScreen, char **lvl, const int height, const int width)
+{
+	clearLevel(lvl, height, width); // reset everything to ' '
+
+	if (level == 0)
+	{
+		switch (currentScreen)
+		{
+		case 0:
+			setLevel0Scr0(lvl, height, width);
+			break;
+		case 1:
+			setLevel0Scr1(lvl, height, width);
+			break;
+		case 2:
+			setLevel0Scr2(lvl, height, width);
+			break;
+		case 3:
+			setLevel0Scr3(lvl, height, width);
+			break;
+		case 4:
+			setLevel0Scr4(lvl, height, width);
+			break;
+		case 5:
+			setLevel0Scr5(lvl, height, width);
+			break;
+		case 6:
+			setLevel0Scr6(lvl, height, width);
+			break;
+		}
+	}
+	else if (level == 1)
+	{
+		switch (currentScreen)
+		{
+		case 0:
+			setLevel1Scr0(lvl, height, width);
+			break;
+		case 1:
+			setLevel1Scr1(lvl, height, width);
+			break;
+		case 2:
+			setLevel1Scr2(lvl, height, width);
+			break;
+		case 3:
+			setLevel1Scr3(lvl, height, width);
+			break;
+		case 4:
+			setLevel1Scr4(lvl, height, width);
+			break;
+		case 5:
+			setLevel1Scr5(lvl, height, width);
+			break;
+		case 6:
+			setLevel1Scr6(lvl, height, width);
+			break;
+		}
+	}
 }
 
-	
-          
-bool isSolid(char **lvl, int row, int col, const int height, const int width){
+void goToScreen(int level, int screen, char **lvl, int h, int w,
+				Sprite &bgSprite, Texture bgTex[][8])
+{
+	loadScreen(level, screen, lvl, h, w);
+	Texture &tex = bgTex[level][screen];
+	bgSprite.setTexture(tex, true);
+	if (tex.getSize().x > 0 && tex.getSize().y > 0)
+		bgSprite.setScale((float)screen_x / tex.getSize().x,
+						  (float)screen_y / tex.getSize().y);
+}
+
+bool isSolid(char **lvl, int row, int col, const int height, const int width)
+{
 	if (row < 0 || row >= height || col < 0 || col >= width || lvl[row][col] == ' ')
 		return false;
-	    return lvl[row][col] == '#';
-	}
+	return lvl[row][col] == '#';
+}
 
-//input
+// input
 void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, bool &crouchPressed)
 {
 	Event ev;
@@ -177,57 +332,65 @@ void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, 
 		{
 			if (ev.key.code == Keyboard::Escape)
 				window.close();
-			if (ev.key.code == Keyboard::Up || ev.key.code == Keyboard::W) 
+			if (ev.key.code == Keyboard::Up || ev.key.code == Keyboard::W)
 				jumpPressed = true;
 			if (ev.key.code == Keyboard::Space)
-			  attackPressed = true;
+				attackPressed = true;
 			if (ev.key.code == Keyboard::M)
-			  crouchPressed = true;  	
+				crouchPressed = true;
 		}
 	}
 }
-
 void handleMovement(float &player_x, const float speed, const float deltaTime, bool &moving, bool &facingRight,
-					const int PlayerWidth){
+					const int PlayerWidth)
+{
 	moving = false;
 
-	if (Keyboard::isKeyPressed(Keyboard::Left) || Keyboard::isKeyPressed(Keyboard::A)){
+	if (Keyboard::isKeyPressed(Keyboard::Left) || Keyboard::isKeyPressed(Keyboard::A))
+	{
 		player_x -= speed * deltaTime;
 		moving = true;
 		facingRight = false;
 	}
-	else if (Keyboard::isKeyPressed(Keyboard::Right) || Keyboard::isKeyPressed(Keyboard::D)){
+	else if (Keyboard::isKeyPressed(Keyboard::Right) || Keyboard::isKeyPressed(Keyboard::D))
+	{
 		player_x += speed * deltaTime;
 		moving = true;
 		facingRight = true;
 	}
 }
 
-void tryJump(bool jumpPressed, bool &onGround, float &velocityY, const float jumpSpeed){
-	if (jumpPressed && onGround){
-		velocityY = jumpSpeed; 
+void tryJump(bool jumpPressed, bool &onGround, float &velocityY, const float jumpSpeed)
+{
+	if (jumpPressed && onGround)
+	{
+		velocityY = jumpSpeed;
 		onGround = false;
 	}
 }
-void tryCrouch(bool &crouchPressed, bool &onGround, bool &crouching){
+void tryCrouch(bool &crouchPressed, bool &onGround, bool &crouching)
+{
 	if (crouchPressed && onGround)
-		 crouching = true;
+		crouching = true;
 	else
-	   crouching = false;
+		crouching = false;
 }
 
-void player_gravity(char **lvl, float &velocityY, bool &onGround, const float gravity,const float terminal_Velocity, const float player_x, float &player_y,
-					const int cell_size, const int Pheight, const int Pwidth, const int height, const int width){
+void player_gravity(char **lvl, float &velocityY, bool &onGround, const float gravity, const float terminal_Velocity, const float player_x, float &player_y,
+					const int cell_size, const int Pheight, const int Pwidth, const int height, const int width)
+{
 
 	float newY = player_y + velocityY;
 
-	if (velocityY >= 0){
+	if (velocityY >= 0)
+	{
 		int feetRow = (int)(newY + Pheight) / cell_size;
 		int leftCol = (int)(player_x) / cell_size;
 		int midCol = (int)(player_x + Pwidth / 2) / cell_size;
 		int rightCol = (int)(player_x + Pwidth - 1) / cell_size;
 
-		if (isSolid(lvl, feetRow, leftCol, height, width) || isSolid(lvl, feetRow, midCol, height, width) || isSolid(lvl, feetRow, rightCol, height, width)){
+		if (isSolid(lvl, feetRow, leftCol, height, width) || isSolid(lvl, feetRow, midCol, height, width) || isSolid(lvl, feetRow, rightCol, height, width))
+		{
 			player_y = feetRow * cell_size - Pheight;
 			velocityY = 0;
 			onGround = true;
@@ -241,56 +404,66 @@ void player_gravity(char **lvl, float &velocityY, bool &onGround, const float gr
 	if (velocityY > terminal_Velocity)
 		velocityY = terminal_Velocity;
 
-	if(newY > screen_y) player_y = 0;
-
+	if (newY > screen_y)
+		player_y = 0;
 }
-void startAttack(bool attackPressed, bool &attacking, int &attackFrame, Clock &attackClock, int currentWeapon){
-	
-	if(attackPressed && !attacking && currentWeapon == 0){
+void startAttack(bool attackPressed, bool &attacking, int &attackFrame, Clock &attackClock, int currentWeapon)
+{
+
+	if (attackPressed && !attacking && currentWeapon == 0)
+	{
 		attacking = true;
 		attackFrame = 0;
 		attackClock.restart();
 	}
 }
-void updateAttack(bool &attacking, int &attackFrame, Clock &attackClock , const float whipFrameDuration, const int whipFrames){
-	if(!attacking)
-	   return;
-	
-	   if(attackClock.getElapsedTime().asSeconds() >= whipFrameDuration){
+void updateAttack(bool &attacking, int &attackFrame, Clock &attackClock, const float whipFrameDuration, const int whipFrames)
+{
+	if (!attacking)
+		return;
+
+	if (attackClock.getElapsedTime().asSeconds() >= whipFrameDuration)
+	{
 		attackFrame++;
 		attackClock.restart();
-		  if(attackFrame >= whipFrames){
+		if (attackFrame >= whipFrames)
+		{
 			attacking = false;
 			attackFrame = 0;
-		  }
-	   }
-
+		}
+	}
 }
 // ANIMATION
-void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[],Texture runTex[], Texture whipTex[], int &frame,
+void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[], Texture runTex[], Texture whipTex[], int &frame,
 					 Clock &animationClock, const float frameDuration,
-					 bool moving, bool facingRight, bool attacking, int attackFrame, bool &crouching, float player_x, float player_y, int playerWidth){
-    if(attacking)
-	   sprite.setTexture(whipTex[attackFrame], true);
+					 bool moving, bool facingRight, bool attacking, int attackFrame, bool &crouching, float player_x, float player_y, int playerWidth)
+{
+	if (attacking)
+		sprite.setTexture(whipTex[attackFrame], true);
 	else if (crouching)
-          sprite.setTexture(crouchTex[frame]);
-	else if (moving){
-		if (animationClock.getElapsedTime().asSeconds() >= frameDuration){
+		sprite.setTexture(crouchTex[frame]);
+	else if (moving)
+	{
+		if (animationClock.getElapsedTime().asSeconds() >= frameDuration)
+		{
 			frame = (frame + 1) % 4;
 			animationClock.restart();
 		}
 		sprite.setTexture(runTex[frame], true);
 	}
-	else{
+	else
+	{
 		frame = 0;
 		sprite.setTexture(standTex, true);
 	}
 	float w = sprite.getTexture()->getSize().x;
-	if (facingRight){
+	if (facingRight)
+	{
 		sprite.setScale(3.f, 3.f);
 		sprite.setOrigin(0.f, 0.f);
 	}
-	else{
+	else
+	{
 		sprite.setScale(-3.f, 3.f);
 		sprite.setOrigin(w, 0.f);
 	}
@@ -302,34 +475,42 @@ int main()
 	window.setVerticalSyncEnabled(true);
 	window.setFramerateLimit(60);
 
-	//level specifics
+	srand(time(0));
+
+	// level specifics
 	const int cell_size = 64;
 	const int height = 12;
 	const int width = 16;
 
-	//background and block
-   const int numScreens = 5;
-   Texture bgTex[numScreens];
-   Texture blockTex;
-   Sprite bgSprite, blockSprite;
+	// background and block
+	const int NUM_LEVELS = 3;
+	const int MAX_SCREENS = 8;
+	int screensInLevel[NUM_LEVELS] = {7, 6, 5};
+	int currentLevel = 0, currentScreen = 0;
 
-   for (int i = 0; i < numScreens; i++) {
-        string path = "Data/bgL1Scr" + to_string(i) + ".png";
-        bgTex[i].loadFromFile(path);
-    }
-    bgSprite.setTexture(bgTex[0]);   // start on screen 0
-    bgSprite.setScale((float)screen_x / bgTex[0].getSize().x, (float)screen_y / bgTex[0].getSize().y);
+	Texture bgTex[NUM_LEVELS][MAX_SCREENS];
+
+	for (int L = 0; L < NUM_LEVELS; L++)
+	{
+		for (int S = 0; S < screensInLevel[L]; S++)
+		{
+			bgTex[L][S].loadFromFile("Data/bgL" + to_string(L) + "Scr" + to_string(S) + ".png");
+			// tileTex[L][S].loadFromFile("Data/tilesL" + to_string(L + 1) + "Scr" + to_string(S) + ".png");
+		}
+	}
+	Texture blockTex;
+	Sprite bgSprite, blockSprite;
 	blockTex.loadFromFile("Data/block1.png");
 	blockSprite.setTexture(blockTex);
 
-	//music
+	// music
 	Music lvlMusic;
-	//lvlMusic.openFromFile("Data/mus.ogg");
+	// lvlMusic.openFromFile("Data/mus.ogg");
 	lvlMusic.setVolume(20);
 	lvlMusic.setLoop(true);
 	lvlMusic.play();
 
-	//player data
+	// player data
 	float player_x = 0;
 	float player_y = 0;
 	int PlayerHeight = 96;
@@ -350,7 +531,7 @@ int main()
 	bool moving = false;
 	bool facingRight = true;
 
-	//animation data: loading every texture
+	// animation data: loading every texture
 	Texture standTex;
 	Texture runTex[4];
 	standTex.loadFromFile("Data/playerstanding.png");
@@ -359,18 +540,18 @@ int main()
 
 	Texture whipTex[4];
 	for (int i = 0; i < 4; i++)
-		whipTex[i].loadFromFile("Quinn_Hart_sprites/facing_right/row03_0"+ to_string(i + 1) + "_right.png");
+		whipTex[i].loadFromFile("Quinn_Hart_sprites/facing_right/row03_0" + to_string(i + 1) + "_right.png");
 
 	Texture crouchTex[5];
 	for (int i = 0; i < 5; i++)
-		crouchTex[i].loadFromFile("Quinn_Hart_sprites/facing_right/row02_0"+ to_string(i + 1) + "_right.png");
-	
-		// enemy1 data
-	Texture crawlerTex;	
-    crawlerTex.loadFromFile("Data/crawler.png");
+		crouchTex[i].loadFromFile("Quinn_Hart_sprites/facing_right/row02_0" + to_string(i + 1) + "_right.png");
+
+	// enemy1 data
+	Texture crawlerTex;
+	crawlerTex.loadFromFile("Data/crawler.png");
 	Sprite crawlerSprite;
 	crawlerSprite.setTexture(crawlerTex);
-	crawlerSprite. setScale(0.25f, 0.25f);
+	crawlerSprite.setScale(0.25f, 0.25f);
 
 	const int CCount = 4;
 	float crawlerX[CCount], crawlerY[CCount];
@@ -380,12 +561,10 @@ int main()
 	bool crawlerActive[CCount];
 	Clock levelClock;
 
-
 	initialCrawler(crawlerTime, crawlerActive, CCount);
 
-
-	Texture enemy2Tex;	
-    enemy2Tex.loadFromFile("Data/enemy2.jpeg");
+	Texture enemy2Tex;
+	enemy2Tex.loadFromFile("Data/enemy2.jpeg");
 
 	Sprite PlayerSprite;
 	PlayerSprite.setTexture(standTex);
@@ -401,7 +580,7 @@ int main()
 	int attackFrame = 0;
 	int currentWeapon = 0;
 
-	//create level array
+	// create level array
 	char **lvl = new char *[height];
 	for (int i = 0; i < height; i++)
 		lvl[i] = new char[width];
@@ -410,13 +589,7 @@ int main()
 		for (int j = 0; j < width; j++)
 			lvl[i][j] = ' ';
 
-	// for screen change
-	int currentScreen = 0;
-	loadScreen(currentScreen, lvl, height, width);
-	bgSprite.setTexture(bgTex[currentScreen], true);
-    bgSprite.setScale((float)screen_x / bgTex[currentScreen].getSize().x,
-                  (float)screen_y / bgTex[currentScreen].getSize().y);
-
+	goToScreen(currentLevel, currentScreen, lvl, height, width, bgSprite, bgTex);
 
 	// main loop
 	while (window.isOpen())
@@ -425,7 +598,7 @@ int main()
 		if (deltaTime > 0.05f)
 			deltaTime = 0.05f;
 
-		//input
+		// input
 		bool jumpPressed = false;
 		bool attackPressed = false;
 		bool crouchPressed = false;
@@ -433,26 +606,50 @@ int main()
 		handleEvents(window, jumpPressed, attackPressed, crouchPressed);
 		handleMovement(player_x, horizontalSpeed, deltaTime, moving, facingRight, PlayerWidth);
 
-		if(attacking && onGround)
-		    moving = false;
+		if (attacking && onGround)
+			moving = false;
 
-		//Updating
+		// Updating
 
-		int direction = movingTowards(player_x, screen_x, PlayerWidth); // -1 means move to left screen, 1 means move to right screen, 0 means stay in current screen
-        if (direction == 1 && currentScreen < 5) {
-            currentScreen++;
-            player_x = 0;
-            loadScreen(currentScreen, lvl, height, width);
-			bgSprite.setTexture(bgTex[currentScreen], true);
-			bgSprite.setScale((float)screen_x / bgTex[currentScreen].getSize().x, (float)screen_y / bgTex[currentScreen].getSize().y);
-           }
-         else if (direction == -1 && currentScreen > 0){
-                currentScreen--;
-                player_x = screen_x - PlayerWidth;
-                loadScreen(currentScreen, lvl, height, width);
-                bgSprite.setTexture(bgTex[currentScreen], true);
-                bgSprite.setScale((float)screen_x / bgTex[currentScreen].getSize().x, (float)screen_y / bgTex[currentScreen].getSize().y);
-            }
+		int direction = movingTowards(player_x, screen_x, PlayerWidth);
+		bool changed = false;
+
+		if (direction == 1)
+		{
+			if (currentScreen < screensInLevel[currentLevel] - 1)
+			{
+				currentScreen++; // next screen, same level
+				player_x = 0;
+				changed = true;
+			}
+			else if (currentLevel < NUM_LEVELS - 1)
+			{
+				currentLevel++; // next level, first screen
+				currentScreen = 0;
+				player_x = 0;
+				player_y = 0;
+				velocityY = 0;
+				changed = true;
+			}
+
+			else
+				player_x = screen_x - PlayerWidth; // last screen of last level: wall
+		}
+		else if (direction == -1)
+		{
+			if (currentScreen > 0)
+			{
+				currentScreen--;
+				player_x = screen_x - PlayerWidth;
+				changed = true;
+			}
+			else
+				player_x = 0; // first screen: wall (can't go back a level)
+		}
+
+		if (changed)
+			goToScreen(currentLevel, currentScreen, lvl, height, width, bgSprite, bgTex);
+
 		startAttack(attackPressed, attacking, attackFrame, attackClock, currentWeapon);
 		updateAttack(attacking, attackFrame, attackClock, whipFrameDuration, whipFrames);
 		tryJump(jumpPressed, onGround, velocityY, jumpSpeed);
@@ -461,33 +658,32 @@ int main()
 		player_gravity(lvl, velocityY, onGround, gravity, terminal_Velocity, player_x, player_y,
 					   cell_size, PlayerHeight, PlayerWidth, height, width);
 		updateAnimation(PlayerSprite, standTex, crouchTex, runTex, whipTex, frame, animationClock,
-						animationFrameDuration, moving, facingRight, attacking, attackFrame, crouching, player_x, player_y, PlayerWidth );
-		
-		float levelTime = levelClock.getElapsedTime(). asSeconds();
-	    updateCrawler(crawlerX, crawlerY, crawlerBaseY, crawlerVX, crawlerVY,crawlerTime, crawlerActive, CCount, levelTime, screen_x);
-		
+						animationFrameDuration, moving, facingRight, attacking, attackFrame, crouching, player_x, player_y, PlayerWidth);
+
+		float levelTime = levelClock.getElapsedTime().asSeconds();
+		updateCrawler(crawlerX, crawlerY, crawlerBaseY, crawlerVX, crawlerVY, crawlerTime, crawlerActive, CCount, levelTime, screen_x);
+
 		PlayerSprite.setPosition(player_x, player_y);
 
-		//Draw
+		// Draw
 		window.clear();
 		display_level(window, lvl, bgSprite, blockSprite, height, width, cell_size);
 
-		for(int i = 0; i < CCount; i++){
-			if(crawlerActive[i]){
+		for (int i = 0; i < CCount; i++)
+		{
+			if (crawlerActive[i])
+			{
 				crawlerSprite.setPosition(crawlerX[i], crawlerY[i]);
 				window.draw(crawlerSprite);
 			}
 		}
 		window.draw(PlayerSprite);
-        
-		
-
 
 		window.display();
 	}
 
 	// cleanup
-	//lvlMusic.stop();
+	// lvlMusic.stop();
 	for (int i = 0; i < height; i++)
 		delete[] lvl[i];
 	delete[] lvl;
