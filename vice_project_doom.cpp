@@ -578,27 +578,14 @@ int main()
 	int BlueJumping_screen=0;
 	bool BlueJumping_onGround=false;
 
-        BlueJumpingTexture.loadFromFile("Data/blue_jumping_left.jpeg");
+    BlueJumpingTexture.loadFromFile("Data/blue_jumping_left.jpeg");
 	BlueJumpingSprite.setTexture(BlueJumpingTexture);
 	BlueJumpingSprite.setScale(0.3,0.3);
 	int BlueJumping_width=BlueJumpingSprite.getGlobalBounds().width;
 	BlueJumpingSprite.setPosition(BlueJumping_x, BlueJumping_y);
 
-	//Flying Insect Data
-        Texture FlyingTexture;
-        Sprite FlyingSprite;
-        
-        float Flying_x=800;
-        float Flying_speed=4;
-        float Flying_y=400;
-        
-        FlyingTexture.loadFromFile("Data/flying_insect_left.png");
-	FlyingSprite.setTexture(FlyingTexture);
-	FlyingSprite.setScale(0.3,0.3);
-	FlyingSprite.setPosition(Flying_x, Flying_y);
-
-
-		// enemy1 data
+	
+	// enemy1 data
 	Texture flyerTex;
 	flyerTex.loadFromFile("Data/flyer.png");
 	Sprite flyerSprite;
@@ -686,7 +673,7 @@ int main()
                                     BlueJumping_screen=1;
                                     BlueJumping_x=-BlueJumping_width;
                         }
-                        else if (BlueJumping_screen==1 && BlueJumping_x>=300) {
+                        else if (BlueJumping_screen==1 && BlueJumping_x >= 300) {
                                     BlueJumping_speed=-3;
                                     BlueJumpingTexture.loadFromFile("Data/blue_jumping_left.png");
                         }
@@ -777,7 +764,6 @@ int main()
 		updateFlyer(flyerX, flyerY, flyerBaseY, flyerVX, flyerVY, flyerTime, flyerActive, CCount, levelTime, screen_x);
 
 		PlayerSprite.setPosition(player_x, player_y);
-		FlyingSprite.setPosition(Flying_x, Flying_y);
 		BlueJumpingSprite.setPosition(BlueJumping_x, BlueJumping_y);
 
 
