@@ -19,7 +19,6 @@
                 "-lsfml-system",
                 "-lsfml-audio"
             ],
-            "group": { "kind": "build", "isDefault": true },
             "problemMatcher": ["$gcc"]
         },
         {
@@ -28,6 +27,7 @@
             "command": "./doom",
             "options": { "cwd": "${fileDirname}" },
             "dependsOn": "build doom",
+            "group": { "kind": "build", "isDefault": true },
             "problemMatcher": []
         }
     ]
