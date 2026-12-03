@@ -166,43 +166,43 @@ void setLevel1Scr6(char **lvl, const int height, const int width)
 }
 //==============================================================================================
 
-void initialCrawler(float crawlerTime[], bool crawlerActive[], int CCount)
+void initialFlyer(float flyerTime[], bool flyerActive[], int CCount)
 {
 	for (int i = 0; i < CCount; i++)
-		crawlerActive[i] = false;
+		flyerActive[i] = false;
 	for (int i = 0; i < CCount; i++)
-		crawlerTime[i] = 1 + rand() % 5;
+		flyerTime[i] = 1 + rand() % 5;
 }
 
-void updateCrawler(float crawlerX[], float crawlerY[], float crawlerBaseY[], float crawlerVX[], float crawlerVY[],
-				   float crawlerTime[], bool crawlerActive[], const int CCount, const float levelTime, const int screen_x)
+void updateFlyer(float flyerX[], float flyerY[], float flyerBaseY[], float flyerVX[], float flyerVY[],
+				 float flyerTime[], bool flyerActive[], const int CCount, const float levelTime, const int screen_x)
 {
 
 	for (int i = 0; i < CCount; i++)
 	{
-		if (!crawlerActive[i])
+		if (!flyerActive[i])
 		{
-			if (levelTime >= crawlerTime[i])
+			if (levelTime >= flyerTime[i])
 			{
-				crawlerActive[i] = true;
+				flyerActive[i] = true;
 				bool fromRight = (rand() % 2 == 0);
-				crawlerX[i] = fromRight ? screen_x : -80;
-				crawlerVX[i] = fromRight ? -3 : 3;
-				crawlerBaseY[i] = 150 + rand() % 300;
-				crawlerY[i] = crawlerBaseY[i];
-				crawlerVY[i] = 3;
+				flyerX[i] = fromRight ? screen_x : -80;
+				flyerVX[i] = fromRight ? -3 : 3;
+				flyerBaseY[i] = 150 + rand() % 300;
+				flyerY[i] = flyerBaseY[i];
+				flyerVY[i] = 3;
 			}
 			continue;
 		}
-		crawlerX[i] += crawlerVX[i];
-		crawlerY[i] += crawlerVY[i];
+		flyerX[i] += flyerVX[i];
+		flyerY[i] += flyerVY[i];
 
-		if (crawlerY[i] > crawlerBaseY[i] + 40 || crawlerY[i] < crawlerBaseY[i] - 40)
-			crawlerVY[i] = -crawlerVY[i];
-		if (crawlerX[i] < -100 || crawlerX[i] > screen_x + 100)
+		if (flyerY[i] > flyerBaseY[i] + 40 || flyerY[i] < flyerBaseY[i] - 40)
+			flyerVY[i] = -flyerVY[i];
+		if (flyerX[i] < -100 || flyerX[i] > screen_x + 100)
 		{
-			crawlerActive[i] = false;
-			crawlerTime[i] = levelTime + 2 + rand() % 5;
+			flyerActive[i] = false;
+			flyerTime[i] = levelTime + 2 + rand() % 5;
 		}
 	}
 }
@@ -599,21 +599,21 @@ int main()
 
 
 		// enemy1 data
-	Texture crawlerTex;
-	crawlerTex.loadFromFile("Data/crawler.png");
-	Sprite crawlerSprite;
-	crawlerSprite.setTexture(crawlerTex);
-	crawlerSprite.setScale(0.25f, 0.25f);
+	Texture flyerTex;
+	flyerTex.loadFromFile("Data/flyer.png");
+	Sprite flyerSprite;
+	flyerSprite.setTexture(flyerTex);
+	flyerSprite.setScale(0.25f, 0.25f);
 
 	const int CCount = 4;
-	float crawlerX[CCount], crawlerY[CCount];
-	float crawlerBaseY[CCount];
-	float crawlerVX[CCount], crawlerVY[CCount];
-	float crawlerTime[CCount];
-	bool crawlerActive[CCount];
+	float flyerX[CCount], flyerY[CCount];
+	float flyerBaseY[CCount];
+	float flyerVX[CCount], flyerVY[CCount];
+	float flyerTime[CCount];
+	bool flyerActive[CCount];
 	Clock levelClock;
 
-	initialCrawler(crawlerTime, crawlerActive, CCount);
+	initialFlyer(flyerTime, flyerActive, CCount);
 
 	Texture enemy2Tex;
 	enemy2Tex.loadFromFile("Data/enemy2.jpeg");
@@ -774,10 +774,10 @@ int main()
 						animationFrameDuration, moving, facingRight, attacking, attackFrame, crouching, player_x, player_y, PlayerWidth);
 
 		float levelTime = levelClock.getElapsedTime().asSeconds();
-		updateCrawler(crawlerX, crawlerY, crawlerBaseY, crawlerVX, crawlerVY, crawlerTime, crawlerActive, CCount, levelTime, screen_x);
+		updateFlyer(flyerX, flyerY, flyerBaseY, flyerVX, flyerVY, flyerTime, flyerActive, CCount, levelTime, screen_x);
 
 		PlayerSprite.setPosition(player_x, player_y);
-		CrawlerSprite.setPosition(Crawler_x, Crawler_y);
+		FlyingSprite.setPosition(Flying_x, Flying_y);
 		BlueJumpingSprite.setPosition(BlueJumping_x, BlueJumping_y);
 
 
@@ -787,10 +787,10 @@ int main()
 
 		for (int i = 0; i < CCount; i++)
 		{
-			if (crawlerActive[i])
+			if (flyerActive[i])
 			{
-				crawlerSprite.setPosition(crawlerX[i], crawlerY[i]);
-				window.draw(crawlerSprite);
+				flyerSprite.setPosition(flyerX[i], flyerY[i]);
+				window.draw(flyerSprite);
 			}
 		}
 		window.draw(PlayerSprite);
