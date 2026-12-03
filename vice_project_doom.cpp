@@ -9,8 +9,8 @@
 using namespace sf;
 using namespace std;
 
-int screen_x = 1024;
-int screen_y = 768;
+int screen_x = 1136;
+int screen_y = 896;
 
 // ===== HUD START =====
 // Number ko fixed digits mein badalta hai (maslan 5 ko "05" bana deta hai)
@@ -244,60 +244,60 @@ bool touchingCrawler(float playerX, float playerY, int playerW, int playerH,
 //==============================================================================================
 void setLevel0Scr0(char **lvl, const int height, const int width)
 {
-	for (int j = 0; j <= 12; j++)
-		lvl[10][j] = '#';
+	for (int j = 0; j <= 14; j++)
+		lvl[12][j] = '#';
 	for (int j = 12; j < width; j++)
-		lvl[9][j] = '#';
+		lvl[11][j] = '#';
 }
 void setLevel0Scr1(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j <= 4; j++)
-		lvl[9][j] = '#';
-
-	for (int j = 7; j <= 10; j++)
 		lvl[11][j] = '#';
+
+	for (int j = 6; j <= 11; j++)
+		lvl[height-1][j] = '#';
 	for (int j = 11; j < width; j++)
-		lvl[10][j] = '#';
+		lvl[12][j] = '#';
 }
 void setLevel0Scr2(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j <= 2; j++)
-		lvl[10][j] = '#';
-	for (int j = 4; j < width; j++)
-		lvl[9][j] = '#';
+		lvl[12][j] = '#';
+	for (int j = 5; j < width; j++)
+		lvl[11][j] = '#';
 }
 void setLevel0Scr3(char **lvl, const int height, const int width)
 {
-	lvl[9][0] = '#';
-	lvl[9][1] = '#';
-	for (int j = 4; j <= 8; j++)
-		lvl[10][j] = '#';
-	for (int j = 7; j <= 10; j++)
-		lvl[9][j] = '#';
-	for (int j = 14; j < width; j++)
+	lvl[11][0] = '#';
+	lvl[11][1] = '#';
+	for (int j = 6; j <= 9; j++)
+		lvl[12][j] = '#';
+	for (int j = 8; j <= 12; j++)
 		lvl[11][j] = '#';
+	for (int j = 14; j < width; j++)
+		lvl[13][j] = '#';
 }
 void setLevel0Scr4(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j < 3; j++)
-		lvl[11][j] = '#';
+		lvl[13][j] = '#';
 	for (int j = 3; j <= 7; j++)
-		lvl[9][j] = '#';
-	lvl[10][8] = '#';
-	lvl[9][9] = '#';
+		lvl[11][j] = '#';
+	lvl[12][8] = '#';
+	lvl[11][9] = '#';
 
 	for (int j = 11; j <= 13; j++)
-		lvl[10][j] = '#';
+		lvl[12][j] = '#';
 }
 void setLevel0Scr5(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#';
+		lvl[8][j] = '#';
 
 	for (int j = 7; j < 12; j++)
-		lvl[11][j] = '#';
+		lvl[13][j] = '#';
 	for (int j = 13; j < width; j++)
-		lvl[10][j] = '#';
+		lvl[12][j] = '#';
 
 	for (int i = 10; i < 12; i++)
 		lvl[i][10] = 'L';
@@ -305,12 +305,12 @@ void setLevel0Scr5(char **lvl, const int height, const int width)
 void setLevel0Scr6(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#';
+		lvl[8][j] = '#';
 
 	for (int j = 7; j < 12; j++)
-		lvl[11][j] = '#';
+		lvl[13][j] = '#';
 	for (int j = 13; j < width; j++)
-		lvl[10][j] = '#';
+		lvl[12][j] = '#';
 
 	for (int i = 10; i < 12; i++)
 		lvl[i][10] = 'L';
@@ -729,8 +729,8 @@ int main()
 
 	// level specifics
 	const int cell_size = 64;
-	const int height = 12;
-	const int width = 16;
+	const int height = 14;
+	const int width = 18;
 
 
 	// background and block
@@ -751,7 +751,7 @@ int main()
 	}
 	Texture blockTex;
 	Sprite bgSprite, blockSprite;
-	blockTex.loadFromFile("Data/block1.png");
+	blockTex.loadFromFile("Data/girder.png");
 	blockSprite.setTexture(blockTex);
 
 	// music
@@ -831,44 +831,57 @@ int main()
 	for (int i = 0; i < 5; i++)
 		crouchTex[i].loadFromFile("Quinn_Hart_sprites/facing_right/row02_0" + to_string(i + 1) + "_right.png");
 
+	
 	//Crawler's Data
 	Texture CrawlerTexture;
-	Sprite CrawlerSprite;
+	Sprite CrawlerSprite[4];
 	
-	float Crawler_x=850;
-	int Crawler_height=52;
-	float Crawler_y=200;
-	float Crawler_speed=3;
-	float Crawler_velocityY=0;
-	bool Crawler_onGround=false;
-	int Crawler_screen=0;
+	float Crawler_x[4]={850,850,500,300};
+	int Crawler_height[4]={52,52,52,52};
+	float Crawler_y[4]={200,200,200,200};
+	float Crawler_speed[4]={3,3,3,3};
+	float Crawler_minx[4]={300,190,980,420};
+	float Crawler_maxx[4]={770,770,500,270};
+	float Crawler_velocityY[4]={0,0,0,0};
+	bool Crawler_onGround[4]={false, false, false, false};
+	int Crawler_screen[4]={0,1,2,3};
+	int Crawler_width[4];
+	int Crawler_Route[2]={0,1};
 	
-	CrawlerTexture.loadFromFile("Data/spiked_crawler.jpeg");
-	CrawlerSprite.setTexture(CrawlerTexture);
-	CrawlerSprite.setScale(0.2,0.2);
-	int Crawler_width=CrawlerSprite.getGlobalBounds().width;
-	CrawlerSprite.setPosition(Crawler_x, Crawler_y);
+	CrawlerTexture.loadFromFile("Data/crawler.png");
+	for(int i=0; i<4; i++){
+	            CrawlerSprite[i].setTexture(CrawlerTexture);
+	            CrawlerSprite[i].setScale(0.2,0.2);
+	            CrawlerSprite[i].setPosition(Crawler_x[i], Crawler_y[i]);
+	            Crawler_width[i]=CrawlerSprite[i].getGlobalBounds().width;
+	}
 
 	//Blue Jumping Data
 	Texture BlueJumpingTexture;
-	Sprite BlueJumpingSprite;
+	Sprite BlueJumpingSprite[5];
 	
-	float BlueJumping_x=1000;
-	int BlueJumping_height=100;
-	float BlueJumping_y=500;
-	float BlueJumping_speed=-3;
-	float BlueJumping_velocityY=0;
-	int BlueJumping_screen=0;
-	bool BlueJumping_onGround=false;
+	float BlueJumping_x[5]={1000,500,300,450,600};
+	int BlueJumping_height[5]={100,100,100,100,100};
+	float BlueJumping_y[5]={500,500,500,500,500};
+	float BlueJumping_minx[5]={300,190,300,300,300};
+	float BlueJumping_maxx[5]={770,770,1000,1000,1000};
+	float BlueJumping_speed[5]={-3,-3,-3,-3,-3};
+	float BlueJumping_velocityY[5]={0,0,0,0,0};
+	int BlueJumping_screen[5]={0,1,2,2,2};
+	bool BlueJumping_onGround[5]={false,false,false,false,false};
+	int BlueJumping_width[5];
+	int BlueJumping_Route[2]={0,1};
 
-    BlueJumpingTexture.loadFromFile("Data/blue_jumping_left.jpeg");
-	BlueJumpingSprite.setTexture(BlueJumpingTexture);
-	BlueJumpingSprite.setScale(0.3,0.3);
-	int BlueJumping_width=BlueJumpingSprite.getGlobalBounds().width;
-	BlueJumpingSprite.setPosition(BlueJumping_x, BlueJumping_y);
-
+        BlueJumpingTexture.loadFromFile("Data/blue_jumper.png");\
+        for(int i=0; i<5; i++){
+                  BlueJumpingSprite[i].setTexture(BlueJumpingTexture);
+                  BlueJumpingSprite[i].setScale(0.3,0.3);
+	          BlueJumping_width[i]=BlueJumpingSprite[i].getGlobalBounds().width;
+	          BlueJumpingSprite[i].setPosition(BlueJumping_x[i], BlueJumping_y[i]);  
+        }
+        
 	
-	// enemy1 data
+	// Flyer enemy data
 	Texture flyerTex;
 	flyerTex.loadFromFile("Data/flyer.png");
 	Sprite flyerSprite;
@@ -884,9 +897,6 @@ int main()
 	Clock levelClock;
 
 	initialFlyer(flyerTime, flyerActive, CCount);
-
-	Texture enemy2Tex;
-	enemy2Tex.loadFromFile("Data/enemy2.jpeg");
 
 	Sprite PlayerSprite;
 	PlayerSprite.setTexture(standTex);
@@ -920,58 +930,83 @@ int main()
 			deltaTime = 0.05f;
                 
                 //Crawler Movement
-                Crawler_x+=Crawler_speed;
-                //Crawler Speed <0 means left and Speed>0 means right
-                if (Crawler_speed>0){  
-                        if(Crawler_screen==0 && Crawler_x>screen_x) {     
-                                    Crawler_screen=1;
-                                    Crawler_x=-Crawler_width;
-                        }
-                        else if (Crawler_screen==1 && Crawler_x>=300) {
-                                    Crawler_speed=-3;
-                                    CrawlerTexture.loadFromFile("Data/spiked_crawler_left.png");
-                        }
-                }
-                else{
-                        if(Crawler_screen==1 && Crawler_x+Crawler_width<0){
-                                    Crawler_screen=0;
-                                    Crawler_x=screen_x;
-                        }
-                        else if (Crawler_screen == 0 && Crawler_x <= 720) {    // turn-back point
-                                    Crawler_speed = 3;
-                                    CrawlerTexture.loadFromFile("Data/spiked_crawler.png");
-                        }
-                }
+                for(int i=0; i<4; i++){
+                        Crawler_x[i]+=Crawler_speed[i];
+                        //Crawler Speed <0 means left and Speed>0 means right
+                        if(i<2){
+                                    if(Crawler_speed[i]>0){  
+                                              if(Crawler_screen[i]==Crawler_Route[i] && Crawler_x[i]>screen_x) {     
+                                                      Crawler_screen[i]++;
+                                                      Crawler_x[i]=-Crawler_width[i];
+                                              }
+                                              else if (Crawler_screen[i]==Crawler_Route[i]+1 && Crawler_x[i]>=Crawler_minx[i]) {
+                                                      Crawler_speed[i]=-3;
+                                                      CrawlerSprite[i].setScale(-0.2,0.2);
+                                              }
+                                    } 
+                                    else{
+                                              if(Crawler_screen[i]==Crawler_Route[i]+1 && Crawler_x[i]+Crawler_width[i]<0){
+                                                      Crawler_screen[i]--;
+                                                      Crawler_x[i]=screen_x;
+                                              }
+                                              else if (Crawler_screen[i]==Crawler_Route[i] && Crawler_x[i]<=Crawler_maxx[i]){
+                                                      Crawler_speed[i]=3;
+                                                      CrawlerSprite[i].setScale(0.2,0.2);
+                                              }
+                                    }
+                          }
+                          else{
+                                    if(Crawler_x[i]+Crawler_width[i]>=Crawler_minx[i]){
+                                              Crawler_speed[i]=-3;
+                                              //CrawlerTexture.loadFromFile("Data/spiked_crawler_left.png");
+                                              CrawlerSprite[i].setScale(-0.2,0.2);
+                                    }
+                                    else if(Crawler_x[i]<=Crawler_maxx[i]){
+                                            Crawler_speed[i]=3;
+                                            CrawlerSprite[i].setScale(0.2,0.2);
+                                            //CrawlerTexture.loadFromFile("Data/spiked_crawler.png");
+                                    }
+                          }
+                  }
 
-		//Blue Jumping Movement
-                BlueJumping_x+=BlueJumping_speed;
-                float BlueJumpingFloorY=500;
-                if (BlueJumping_y>=BlueJumpingFloorY){
-                        BlueJumping_y=BlueJumpingFloorY;
-                        BlueJumping_velocityY=-15;
-                }
-                if (BlueJumping_speed>0){  
-                        if(BlueJumping_screen==0 && BlueJumping_x>screen_x) {     
-                                    BlueJumping_screen=1;
-                                    BlueJumping_x=-BlueJumping_width;
-                        }
-                        else if (BlueJumping_screen==1 && BlueJumping_x >= 300) {
-                                    BlueJumping_speed=-3;
-                                    BlueJumpingTexture.loadFromFile("Data/blue_jumping_left.png");
-                        }
-                }
-                else{
-                        if(BlueJumping_screen==1 && BlueJumping_x+BlueJumping_width<0){
-                                    BlueJumping_screen=0;
-                                    BlueJumping_x=screen_x;
-                        }
-                        else if (BlueJumping_screen==0 && BlueJumping_x <= 720) {    // turn-back point
-                                    BlueJumping_speed = 3;
-                                    BlueJumpingTexture.loadFromFile("Data/blue_jumping_right.png");
-                        }
-                }
-				
-				
+			 //Blue Jumping Movement
+                float BlueJumpingFloorY[5]={500,500,500,500,500};
+                for(int i=0; i<5; i++){
+                          BlueJumping_x[i]+=BlueJumping_speed[i];
+                          if(i<2){
+                                    if(BlueJumping_speed[i]>0){  
+                                              if(BlueJumping_screen[i]==BlueJumping_Route[i] && BlueJumping_x[i]>screen_x) {     
+                                                      BlueJumping_screen[i]++;
+                                                      BlueJumping_x[i]=-BlueJumping_width[i];
+                                              }
+                                              else if (BlueJumping_screen[i]==BlueJumping_Route[i]+1 && BlueJumping_x[i]>=BlueJumping_minx[i]) {
+                                                      BlueJumping_speed[i]=-3;
+                                                      BlueJumpingSprite[i].setScale(0.3,0.3);
+                                              }
+                                    } 
+                                    else{
+                                              if(BlueJumping_screen[i]==BlueJumping_Route[i]+1 && BlueJumping_x[i]+BlueJumping_width[i]<0){
+                                                      BlueJumping_screen[i]--;
+                                                      BlueJumping_x[i]=screen_x;
+                                              }
+                                              else if (BlueJumping_screen[i]==BlueJumping_Route[i] && BlueJumping_x[i]<=BlueJumping_maxx[i]){
+                                                      BlueJumping_speed[i]=3;
+                                                      BlueJumpingSprite[i].setScale(-0.3,0.3);
+                                              }
+                                    }
+                          }
+                          else{
+                                    if(BlueJumping_x[i]+BlueJumping_width[i]>=BlueJumping_maxx[i]){
+                                              BlueJumping_speed[i]=-3;
+                                              BlueJumpingSprite[i].setScale(0.3,0.3);
+                                    }
+                                    else if(BlueJumping_x[i]<=BlueJumping_minx[i]){
+                                            BlueJumping_speed[i]=3;
+                                            BlueJumpingSprite[i].setScale(-0.3,0.3);
+                                    }
+                          }
+                }	
+
 		// input
 		bool jumpPressed = false;
 		bool attackPressed = false;
@@ -1033,14 +1068,17 @@ int main()
 
 		player_gravity(lvl, velocityY, onGround, gravity, terminal_Velocity, player_x, player_y,
 					   cell_size, PlayerHeight, PlayerWidth, height, width);
-
-		if(currentScreen==BlueJumping_screen){
-		      player_gravity(lvl, BlueJumping_velocityY, BlueJumping_onGround, gravity, terminal_Velocity, BlueJumping_x, BlueJumping_y, cell_size, BlueJumping_height, BlueJumping_width, height, width);
-		      if (BlueJumping_onGround) {
-                              BlueJumping_velocityY = -15.f;
-                              BlueJumping_onGround = false;
+        for(int i=0; i<4; i++)
+		      if(currentScreen==Crawler_screen[i]){
+		            player_gravity(lvl, Crawler_velocityY[i], Crawler_onGround[i], gravity, terminal_Velocity, Crawler_x[i], Crawler_y[i], cell_size, Crawler_height[i], Crawler_width[i], height, width);}
+	      for(int i=0; i<5; i++)
+	              if(currentScreen==BlueJumping_screen[i]){
+		            player_gravity(lvl, BlueJumping_velocityY[i], BlueJumping_onGround[i], gravity, terminal_Velocity, BlueJumping_x[i], BlueJumping_y[i], cell_size, BlueJumping_height[i], BlueJumping_width[i], height, width);
+		      if (BlueJumping_onGround[i]) {
+                              BlueJumping_velocityY[i]=-15.f;
+                              BlueJumping_onGround[i]=false;
                       }
-	        }			   
+	        }	   
 		updateAnimation(PlayerSprite, standTex, crouchTex, runTex, whipTex, frame, animationClock,
 						animationFrameDuration, moving, facingRight, attacking, attackFrame, crouching, player_x, player_y, PlayerWidth);
 
@@ -1048,9 +1086,12 @@ int main()
 		updateFlyer(flyerX, flyerY, flyerBaseY, flyerVX, flyerVY, flyerTime, flyerActive, CCount, levelTime, screen_x);
 
 		PlayerSprite.setPosition(player_x, player_y);
-		BlueJumpingSprite.setPosition(BlueJumping_x, BlueJumping_y);
 
-
+		for(int i=0; i<4; i++)
+		                CrawlerSprite[i].setPosition(Crawler_x[i], Crawler_y[i]);
+		for(int i=0; i<5; i++)
+		                BlueJumpingSprite[i].setPosition(BlueJumping_x[i], BlueJumping_y[i]);
+		
 		// Draw the game inside the upper viewport.
 		window.clear();
 		window.setView(gameView);
@@ -1065,11 +1106,13 @@ int main()
 			}
 		}
 		window.draw(PlayerSprite);
-
-		if(currentScreen==Crawler_screen){
-		        window.draw(CrawlerSprite);}
-		if(currentScreen==BlueJumping_screen)
-		        window.draw(BlueJumpingSprite);
+        for(int i=0; i<4; i++)
+	                if(currentScreen==Crawler_screen[i]){
+		                  window.draw(CrawlerSprite[i]);}
+	    for(int i=0; i<5; i++)
+		        if(currentScreen==BlueJumping_screen[i])
+		                  window.draw(BlueJumpingSprite[i]);
+		
 						// ===== FOOTER UPDATE =====
 		int timeLeft = getTimeLeft(gameClock, totalLevelTime);
 
