@@ -9,68 +9,68 @@
 using namespace sf;
 using namespace std;
 
-int screen_x = 1024;
-int screen_y = 768;
+int screen_x = 1136;
+int screen_y = 896;
 
 // LEVEL 0
 // Setting BackGround and Boxex of level 0
 //==============================================================================================
 void setLevel0Scr0(char **lvl, const int height, const int width)
 {
-	for (int j = 0; j <= 12; j++)
-		lvl[10][j] = '#';
+	for (int j = 0; j <= 14; j++)
+		lvl[12][j] = '#';
 	for (int j = 12; j < width; j++)
-		lvl[9][j] = '#';
+		lvl[11][j] = '#';
 }
 void setLevel0Scr1(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j <= 4; j++)
-		lvl[9][j] = '#';
-
-	for (int j = 7; j <= 10; j++)
 		lvl[11][j] = '#';
+
+	for (int j = 6; j <= 11; j++)
+		lvl[height-1][j] = '#';
 	for (int j = 11; j < width; j++)
-		lvl[10][j] = '#';
+		lvl[12][j] = '#';
 }
 void setLevel0Scr2(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j <= 2; j++)
-		lvl[10][j] = '#';
-	for (int j = 4; j < width; j++)
-		lvl[9][j] = '#';
+		lvl[12][j] = '#';
+	for (int j = 5; j < width; j++)
+		lvl[11][j] = '#';
 }
 void setLevel0Scr3(char **lvl, const int height, const int width)
 {
-	lvl[9][0] = '#';
-	lvl[9][1] = '#';
-	for (int j = 4; j <= 8; j++)
-		lvl[10][j] = '#';
-	for (int j = 7; j <= 10; j++)
-		lvl[9][j] = '#';
-	for (int j = 14; j < width; j++)
+	lvl[11][0] = '#';
+	lvl[11][1] = '#';
+	for (int j = 6; j <= 9; j++)
+		lvl[12][j] = '#';
+	for (int j = 8; j <= 12; j++)
 		lvl[11][j] = '#';
+	for (int j = 14; j < width; j++)
+		lvl[13][j] = '#';
 }
 void setLevel0Scr4(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j < 3; j++)
-		lvl[11][j] = '#';
+		lvl[13][j] = '#';
 	for (int j = 3; j <= 7; j++)
-		lvl[9][j] = '#';
-	lvl[10][8] = '#';
-	lvl[9][9] = '#';
+		lvl[11][j] = '#';
+	lvl[12][8] = '#';
+	lvl[11][9] = '#';
 
 	for (int j = 11; j <= 13; j++)
-		lvl[10][j] = '#';
+		lvl[12][j] = '#';
 }
 void setLevel0Scr5(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#';
+		lvl[8][j] = '#';
 
 	for (int j = 7; j < 12; j++)
-		lvl[11][j] = '#';
+		lvl[13][j] = '#';
 	for (int j = 13; j < width; j++)
-		lvl[10][j] = '#';
+		lvl[12][j] = '#';
 
 	for (int i = 10; i < 12; i++)
 		lvl[i][10] = 'L';
@@ -78,12 +78,12 @@ void setLevel0Scr5(char **lvl, const int height, const int width)
 void setLevel0Scr6(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#';
+		lvl[8][j] = '#';
 
 	for (int j = 7; j < 12; j++)
-		lvl[11][j] = '#';
+		lvl[13][j] = '#';
 	for (int j = 13; j < width; j++)
-		lvl[10][j] = '#';
+		lvl[12][j] = '#';
 
 	for (int i = 10; i < 12; i++)
 		lvl[i][10] = 'L';
@@ -479,8 +479,8 @@ int main()
 
 	// level specifics
 	const int cell_size = 64;
-	const int height = 12;
-	const int width = 16;
+	const int height = 14;
+	const int width = 18;
 
 	// background and block
 	const int NUM_LEVELS = 3;
@@ -500,7 +500,7 @@ int main()
 	}
 	Texture blockTex;
 	Sprite bgSprite, blockSprite;
-	blockTex.loadFromFile("Data/block1.png");
+	blockTex.loadFromFile("Data/girder.png");
 	blockSprite.setTexture(blockTex);
 
 	// music
