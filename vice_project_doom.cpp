@@ -9,68 +9,295 @@
 using namespace sf;
 using namespace std;
 
-int screen_x = 1136;
-int screen_y = 896;
+int screen_x = 1024;
+int screen_y = 768;
+
+// ===== HUD START =====
+// Number ko fixed digits mein badalta hai (maslan 5 ko "05" bana deta hai)
+string pad_number(int value, int digits)
+{
+	string s = to_string(value);
+	while ((int)s.size() < digits)
+		s = "0" + s;
+	return s;
+}
+
+// hud_black.png ek sprite sheet hai (8x8 ke tiles). Yeh function batata hai
+// ke koi character sheet mein kahan hai (srcX, srcY = pixels mein)
+void findGlyph(char c, int &srcX, int &srcY)
+{
+	if (c >= '0' && c <= '9')       // digits: 1st row of numbers
+	{
+		srcX = (c - '0') * 8;
+		srcY = 24;
+	}
+	else if (c >= 'A' && c <= 'O')  // letters A..O
+	{
+		srcX = (c - 'A' + 1) * 8;
+		srcY = 32;
+	}
+	else if (c >= 'P' && c <= 'Z')  // letters P..Z
+	{
+		srcX = (c - 'P') * 8;
+		srcY = 40;
+	}
+	else if (c == '-')
+	{
+		srcX = 11 * 8;
+		srcY = 24;
+	}
+	else                            // space ya koi aur character = khali tile
+	{
+		srcX = 0;
+		srcY = 16;
+	}
+}
+
+// Sheet ka ek tukra (srcX, srcY, w, h) screen par x, y par draw karta hai
+void drawTile(RenderWindow &window, Texture &hudTex,
+			  int srcX, int srcY, int w, int h,
+			  float x, float y, float scale)
+{
+	Sprite tile;
+	tile.setTexture(hudTex);
+	tile.setTextureRect(IntRect(srcX, srcY, w, h));
+	tile.setScale(scale, scale);
+	tile.setPosition(x, y);
+	window.draw(tile);
+}
+
+// Text ko sheet ke letters se likhta hai (har letter 8x8 ka hota hai)
+void drawHudText(RenderWindow &window, Texture &hudTex, string text,
+				 float x, float y, float scale)
+{
+	for (int i = 0; i < (int)text.size(); i++)
+	{
+		int srcX = 0;
+		int srcY = 0;
+		findGlyph(text[i], srcX, srcY);
+		drawTile(window, hudTex, srcX, srcY, 8, 8, x + i * 8 * scale, y, scale);
+	}
+}
+
+// Health bar: har segment 4 pixel chaura hai.
+// Bhara hua segment = orange, khali segment = safaid khana
+void drawBar(RenderWindow &window, Texture &hudTex,
+			 float x, float y, float scale, int value, int maxValue)
+{
+	for (int i = 0; i < maxValue; i++)
+	{
+		int srcX = 76;          // khali segment
+		if (i < value)
+			srcX = 64;          // bhara hua segment
+		drawTile(window, hudTex, srcX, 16, 4, 8, x + i * 4 * scale, y, scale);
+	}
+}
+
+// 3 weapon boxes (16x16). Jo weapon select ho uska box orange hota hai
+void drawWeaponBoxes(RenderWindow &window, Texture &hudTex,
+					 float x, float y, float scale, int currentWeapon)
+{
+	for (int w = 0; w < 3; w++)
+	{
+		int srcX = w * 16;              // normal (kala) box
+		if (w == currentWeapon)
+			srcX = 48 + w * 16;         // selected (orange) box
+		drawTile(window, hudTex, srcX, 112, 16, 16, x + w * 16 * scale, y, scale);
+	}
+}
+
+// Neeche wala footer (HUD) – picture jaisa
+// Line 1: SCORE | gun icon + ammo | TIME | P(lives) | ring icon + count
+// Line 2: score number | icon + grenades | 3 weapon boxes | P + player health bar
+// Line 3: STAGE | E + enemy health bar
+//
+// Saari positions 256 pixel chaori NES screen ke hisaab se hain,
+// "scale" unhein apni window ke size tak barha deta hai.
+void draw_hud(RenderWindow &window, Texture &hudTex,
+			  int levelWidth, int levelHeight, int hudHeight,
+			  int score, int timeLeft, int lives,
+			  int health, int maxHealth,
+			  int enemyHealth, int maxEnemyHealth,
+			  int level, int stage, int currentWeapon,
+			  int ammoMagnum, int grenades, int ringCount)
+{
+	float s = (float)levelWidth / 256.f;
+	float top = (float)levelHeight;
+
+	// 1) kala background
+	RectangleShape bar(Vector2f((float)levelWidth, (float)hudHeight));
+	bar.setPosition(0.f, top);
+	bar.setFillColor(Color::Black);
+	window.draw(bar);
+
+	// teen lines ki y positions
+	float line1 = top + 5.f * s;
+	float line2 = top + 13.f * s;
+	float line3 = top + 21.f * s;
+
+	// ========== LINE 1 ==========
+	drawHudText(window, hudTex, "SCORE", 9.f * s, line1, s);
+
+	drawTile(window, hudTex, 24, 16, 8, 8, 64.f * s, line1, s);       // gun icon
+	drawHudText(window, hudTex, pad_number(ammoMagnum, 2), 72.f * s, line1, s);
+
+	drawHudText(window, hudTex, "TIME", 96.f * s, line1, s);
+	drawHudText(window, hudTex, pad_number(timeLeft, 3), 136.f * s, line1, s);
+
+	drawHudText(window, hudTex, "P" + to_string(lives), 168.f * s, line1, s);
+
+	drawTile(window, hudTex, 40, 16, 8, 8, 200.f * s, line1, s);      // ring icon
+	drawHudText(window, hudTex, pad_number(ringCount, 2), 208.f * s, line1, s);
+
+	// ========== LINE 2 ==========
+	// score ka number right side se align hota hai (56 pixel par khatam)
+	string scoreText = pad_number(score, 2);
+	float scoreX = 56.f * s - (float)scoreText.size() * 8.f * s;
+	drawHudText(window, hudTex, scoreText, scoreX, line2, s);
+
+	drawTile(window, hudTex, 32, 16, 8, 8, 64.f * s, line2, s);       // grenade icon
+	drawHudText(window, hudTex, pad_number(grenades, 2), 72.f * s, line2, s);
+
+	drawWeaponBoxes(window, hudTex, 96.f * s, line2, s, currentWeapon);
+
+	drawHudText(window, hudTex, "P", 152.f * s, line2, s);
+	drawBar(window, hudTex, 160.f * s, line2, s, health, maxHealth);
+
+	// ========== LINE 3 ==========
+	drawHudText(window, hudTex, "STAGE " + to_string(level) + "-" + to_string(stage),
+				9.f * s, line3, s);
+
+	drawHudText(window, hudTex, "E", 152.f * s, line3, s);
+}
+
+// Ek life kam karo aur health dobara poori kar do
+void loseLife(int &health, int &lives, const int maxHealth)
+{
+	lives--;
+	health = maxHealth;
+}
+
+// Player ko damage do. damageClock se ek sath bohat saari hits nahi lagti.
+// Health 0 ho jaye to life kam hoti hai.
+void hurtPlayer(int &health, int &lives, const int maxHealth, int damage,
+				Clock &damageClock, const float damageCooldown)
+{
+	if (damageClock.getElapsedTime().asSeconds() < damageCooldown)
+		return;
+
+	damageClock.restart();
+	health -= damage;
+	if (health <= 0)
+		loseLife(health, lives, maxHealth);
+}
+
+// Bacha hua time (kabhi 0 se neeche nahi jata)
+int getTimeLeft(Clock &timeClock, const int totalTime)
+{
+	int timeLeft = totalTime - (int)timeClock.getElapsedTime().asSeconds();
+	if (timeLeft < 0)
+		timeLeft = 0;
+	return timeLeft;
+}
+
+// Saari lives khatam ho jayen to game dobara shuru (stats reset)
+void resetStats(int &score, int &health, int &lives, const int maxHealth,
+				const int startLives, Clock &timeClock)
+{
+	score = 0;
+	health = maxHealth;
+	lives = startLives;
+	timeClock.restart();
+}
+// ===== HUD END =====
+
+// ===== COLLISION / ENEMY HIT START =====
+// Do boxes ek dusre ko touch kar rahe hain? (collision ka sab se asaan tareeqa)
+bool boxesTouch(float x1, float y1, float w1, float h1,
+				float x2, float y2, float w2, float h2)
+{
+	if (x1 + w1 <= x2) return false;   // pehla box dusre se left mein hai
+	if (x2 + w2 <= x1) return false;   // pehla box dusre se right mein hai
+	if (y1 + h1 <= y2) return false;   // pehla box dusre se upar hai
+	if (y2 + h2 <= y1) return false;   // pehla box dusre se neeche hai
+	return true;
+}
+
+// Kya player kisi active crawler se takra raha hai?
+bool touchingCrawler(float playerX, float playerY, int playerW, int playerH,
+					 float crawlerX[], float crawlerY[], bool crawlerActive[],
+					 const int crawlerCount, float crawlerW, float crawlerH)
+{
+	for (int i = 0; i < crawlerCount; i++)
+	{
+		if (!crawlerActive[i])
+			continue;
+		if (boxesTouch(playerX, playerY, (float)playerW, (float)playerH,
+					   crawlerX[i], crawlerY[i], crawlerW, crawlerH))
+			return true;
+	}
+	return false;
+}
 
 // LEVEL 0
 // Setting BackGround and Boxex of level 0
 //==============================================================================================
 void setLevel0Scr0(char **lvl, const int height, const int width)
 {
-	for (int j = 0; j <= 14; j++)
-		lvl[12][j] = '#';
+	for (int j = 0; j <= 12; j++)
+		lvl[10][j] = '#';
 	for (int j = 12; j < width; j++)
-		lvl[11][j] = '#';
+		lvl[9][j] = '#';
 }
 void setLevel0Scr1(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j <= 4; j++)
-		lvl[11][j] = '#';
+		lvl[9][j] = '#';
 
-	for (int j = 6; j <= 11; j++)
-		lvl[height-1][j] = '#';
+	for (int j = 7; j <= 10; j++)
+		lvl[11][j] = '#';
 	for (int j = 11; j < width; j++)
-		lvl[12][j] = '#';
+		lvl[10][j] = '#';
 }
 void setLevel0Scr2(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j <= 2; j++)
-		lvl[12][j] = '#';
-	for (int j = 5; j < width; j++)
-		lvl[11][j] = '#';
+		lvl[10][j] = '#';
+	for (int j = 4; j < width; j++)
+		lvl[9][j] = '#';
 }
 void setLevel0Scr3(char **lvl, const int height, const int width)
 {
-	lvl[11][0] = '#';
-	lvl[11][1] = '#';
-	for (int j = 6; j <= 9; j++)
-		lvl[12][j] = '#';
-	for (int j = 8; j <= 12; j++)
-		lvl[11][j] = '#';
+	lvl[9][0] = '#';
+	lvl[9][1] = '#';
+	for (int j = 4; j <= 8; j++)
+		lvl[10][j] = '#';
+	for (int j = 7; j <= 10; j++)
+		lvl[9][j] = '#';
 	for (int j = 14; j < width; j++)
-		lvl[13][j] = '#';
+		lvl[11][j] = '#';
 }
 void setLevel0Scr4(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j < 3; j++)
-		lvl[13][j] = '#';
-	for (int j = 3; j <= 7; j++)
 		lvl[11][j] = '#';
-	lvl[12][8] = '#';
-	lvl[11][9] = '#';
+	for (int j = 3; j <= 7; j++)
+		lvl[9][j] = '#';
+	lvl[10][8] = '#';
+	lvl[9][9] = '#';
 
 	for (int j = 11; j <= 13; j++)
-		lvl[12][j] = '#';
+		lvl[10][j] = '#';
 }
 void setLevel0Scr5(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j < 6; j++)
-		lvl[8][j] = '#';
+		lvl[6][j] = '#';
 
 	for (int j = 7; j < 12; j++)
-		lvl[13][j] = '#';
+		lvl[11][j] = '#';
 	for (int j = 13; j < width; j++)
-		lvl[12][j] = '#';
+		lvl[10][j] = '#';
 
 	for (int i = 10; i < 12; i++)
 		lvl[i][10] = 'L';
@@ -78,12 +305,12 @@ void setLevel0Scr5(char **lvl, const int height, const int width)
 void setLevel0Scr6(char **lvl, const int height, const int width)
 {
 	for (int j = 0; j < 6; j++)
-		lvl[8][j] = '#';
+		lvl[6][j] = '#';
 
 	for (int j = 7; j < 12; j++)
-		lvl[13][j] = '#';
+		lvl[11][j] = '#';
 	for (int j = 13; j < width; j++)
-		lvl[12][j] = '#';
+		lvl[10][j] = '#';
 
 	for (int i = 10; i < 12; i++)
 		lvl[i][10] = 'L';
@@ -319,8 +546,8 @@ bool isSolid(char **lvl, int row, int col, const int height, const int width)
 	return lvl[row][col] == '#';
 }
 
-// input
-void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, bool &crouchPressed)
+void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, bool &crouchPressed,
+				  int &currentWeapon, bool &hurtPressed)
 {
 	Event ev;
 	while (window.pollEvent(ev))
@@ -332,15 +559,28 @@ void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, 
 		{
 			if (ev.key.code == Keyboard::Escape)
 				window.close();
-			if (ev.key.code == Keyboard::Up || ev.key.code == Keyboard::W)
+			if (ev.key.code == Keyboard::Up || ev.key.code == Keyboard::W) 
 				jumpPressed = true;
 			if (ev.key.code == Keyboard::Space)
-				attackPressed = true;
+			  attackPressed = true;
 			if (ev.key.code == Keyboard::M)
-				crouchPressed = true;
+			  crouchPressed = true;
+			// weapon badalna: 1 / 2 / 3 ya RShift (agla weapon)
+			if (ev.key.code == Keyboard::Num1)
+				currentWeapon = 0;          // Whip
+			if (ev.key.code == Keyboard::Num2)
+				currentWeapon = 1;          // Magnum
+			if (ev.key.code == Keyboard::Num3)
+				currentWeapon = 2;          // Grenades
+			if (ev.key.code == Keyboard::RShift)
+				currentWeapon = (currentWeapon + 1) % 3;
+			// TEST KEY: H dabao to player ko damage lagta hai (enemy add hone par hata dena)
+			if (ev.key.code == Keyboard::H)
+				hurtPressed = true;
 		}
 	}
 }
+
 void handleMovement(float &player_x, const float speed, const float deltaTime, bool &moving, bool &facingRight,
 					const int PlayerWidth)
 {
@@ -471,7 +711,17 @@ void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[], Tex
 
 int main()
 {
+	// Keep the window at 1024 x 768 and reserve its bottom 120 pixels for the HUD.
+	const int hudHeight = 120;
 	RenderWindow window(VideoMode(screen_x, screen_y), "VICE: Project Doom", Style::Resize);
+
+	// The game view uses the upper part of the window; the HUD gets its own bottom view.
+	float gameViewRatio = (float)screen_y / (screen_y + hudHeight);
+	float hudViewRatio = (float)hudHeight / (screen_y + hudHeight);
+	View gameView(FloatRect(0.f, 0.f, (float)screen_x, (float)screen_y));
+	gameView.setViewport(FloatRect(0.f, 0.f, 1.f, gameViewRatio));
+	View hudView(FloatRect(0.f, (float)screen_y, (float)screen_x, (float)hudHeight));
+	hudView.setViewport(FloatRect(0.f, gameViewRatio, 1.f, hudViewRatio));
 	window.setVerticalSyncEnabled(true);
 	window.setFramerateLimit(60);
 
@@ -479,8 +729,9 @@ int main()
 
 	// level specifics
 	const int cell_size = 64;
-	const int height = 14;
-	const int width = 18;
+	const int height = 12;
+	const int width = 16;
+
 
 	// background and block
 	const int NUM_LEVELS = 3;
@@ -500,7 +751,7 @@ int main()
 	}
 	Texture blockTex;
 	Sprite bgSprite, blockSprite;
-	blockTex.loadFromFile("Data/girder.png");
+	blockTex.loadFromFile("Data/block1.png");
 	blockSprite.setTexture(blockTex);
 
 	// music
@@ -509,7 +760,39 @@ int main()
 	lvlMusic.setVolume(20);
 	lvlMusic.setLoop(true);
 	lvlMusic.play();
+		// footer ki saari images (icons, letters, health segments) is ek sheet mein hain
+	Texture hudTex;
+	if (!hudTex.loadFromFile("Data/hud_black.png"))
+	{
+		cerr << "Error: Could not load Data/hud_black.png" << endl;
+	}
+	// footer / HUD ka data
+	int score = 0;
+	const int maxHealth = 20;        // health bar ke 20 segments
+	int health = maxHealth;
+	const int startLives = 3;
+	int lives = startLives;          // "P3" – health khatam hone par 1 life kam hoti hai
+	int level = 1;
+	int stage = 1;                   // "STAGE 1-1"
+	// weapon / ammo template values
+	int currentWeapon = 0;   // 0 = Whip, 1 = Magnum, 2 = Grenades
+	int ammoMagnum = 10;     // .44 Magnum ke bullets (design doc se)
+	int grenades = 3;        // har level mein grenades (design doc se)
+	int ringCount = 0;      // footer ke ring icon wala counter (abhi sirf display hai)
 
+	// TEMPLATE: enemy / boss ki health bar ("E"). Abhi enemy nahi hai isliye khali hai.
+	// Jab boss aaye to enemyHealth = maxEnemyHealth kar do aur hit par kam karo.
+	const int maxEnemyHealth = 20;
+	int enemyHealth = 0;
+
+	// gameClock poore game ka time ginta hai
+	Clock gameClock;
+	// damageClock se ek second mein sirf ek baar health kam hoti hai
+	Clock damageClock;
+	const float damageCooldown = 1.0f;
+	const int enemyDamage = 2;   // ek hit se kitne segments kam hon
+	// level ka total time (seconds) – sirf TIME display ke liye
+	const int totalLevelTime = 240;
 	
 
 	// player data
@@ -617,7 +900,6 @@ int main()
 
 	bool attacking = false;
 	int attackFrame = 0;
-	int currentWeapon = 0;
 
 	// create level array
 	char **lvl = new char *[height];
@@ -695,7 +977,9 @@ int main()
 		bool attackPressed = false;
 		bool crouchPressed = false;
 		bool crouching = false;
-		handleEvents(window, jumpPressed, attackPressed, crouchPressed);
+		bool hurtPressed = false;
+
+		handleEvents(window, jumpPressed, attackPressed, crouchPressed, currentWeapon, hurtPressed);
 		handleMovement(player_x, horizontalSpeed, deltaTime, moving, facingRight, PlayerWidth);
 
 		if (attacking && onGround)
@@ -767,8 +1051,9 @@ int main()
 		BlueJumpingSprite.setPosition(BlueJumping_x, BlueJumping_y);
 
 
-		// Draw
+		// Draw the game inside the upper viewport.
 		window.clear();
+		window.setView(gameView);
 		display_level(window, lvl, bgSprite, blockSprite, height, width, cell_size);
 
 		for (int i = 0; i < CCount; i++)
@@ -785,6 +1070,46 @@ int main()
 		        window.draw(CrawlerSprite);}
 		if(currentScreen==BlueJumping_screen)
 		        window.draw(BlueJumpingSprite);
+						// ===== FOOTER UPDATE =====
+		int timeLeft = getTimeLeft(gameClock, totalLevelTime);
+
+		// TEST: H key se damage (jab enemy add ho jaye to is ki jagah niche wala template use karo)
+		if (hurtPressed)
+			hurtPlayer(health, lives, maxHealth, enemyDamage, damageClock, damageCooldown);
+
+		// crawler se takrane par damage (1 second mein sirf ek hit)
+		float crawlerW = flyerTex.getSize().x * 0.25f;
+		float crawlerH = flyerTex.getSize().y * 0.25f;
+		if (touchingCrawler(player_x, player_y, PlayerWidth, PlayerHeight,
+							flyerX, flyerY, flyerActive, CCount, crawlerW, crawlerH))
+			hurtPlayer(health, lives, maxHealth, enemyDamage, damageClock, damageCooldown);
+
+		// TEMPLATE: enemy ko hit karne par (jab enemy ka health system add ho)
+		// enemyHealth--;   // aur enemy mar jaye to score += 100;
+
+		// TEMPLATE: gun / grenade chalane par
+		// ammoMagnum--;    // grenades--;
+
+		// time khatam to ek life kam, time dobara shuru
+		if (timeLeft == 0)
+		{
+			loseLife(health, lives, maxHealth);
+			gameClock.restart();
+		}
+
+		// saari lives khatam to stats dobara shuru
+		if (lives < 0)
+		{
+			resetStats(score, health, lives, maxHealth, startLives, gameClock);
+		}
+
+		// Draw the footer in its own bottom viewport, above all game objects.
+		window.setView(hudView);
+		draw_hud(window, hudTex, screen_x, screen_y, hudHeight,
+				 score, timeLeft, lives, health, maxHealth,
+				 enemyHealth, maxEnemyHealth,
+				 level, stage, currentWeapon,
+				 ammoMagnum, grenades, ringCount);
         
 
 		window.display();
