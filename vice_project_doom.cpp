@@ -242,78 +242,63 @@ bool touchingCrawler(float playerX, float playerY, int playerW, int playerH,
 // LEVEL 0
 // Setting BackGround and Boxex of level 0
 //==============================================================================================
-void setLevel0Scr0(char **lvl, const int height, const int width)
-{
+void setLevel0Scr0(char **lvl, const int height, const int width){
 	for (int j = 0; j <= 14; j++)
 		lvl[12][j] = '#';
 	for (int j = 12; j < width; j++)
 		lvl[11][j] = '#';
 }
-void setLevel0Scr1(char **lvl, const int height, const int width)
-{
+void setLevel0Scr1(char **lvl, const int height, const int width){
 	for (int j = 0; j <= 4; j++)
 		lvl[11][j] = '#';
-
 	for (int j = 6; j <= 11; j++)
 		lvl[height-1][j] = '#';
 	for (int j = 11; j < width; j++)
 		lvl[12][j] = '#';
 }
-void setLevel0Scr2(char **lvl, const int height, const int width)
-{
+void setLevel0Scr2(char **lvl, const int height, const int width){
 	for (int j = 0; j <= 2; j++)
 		lvl[12][j] = '#';
 	for (int j = 5; j < width; j++)
 		lvl[11][j] = '#';
 }
-void setLevel0Scr3(char **lvl, const int height, const int width)
-{
+void setLevel0Scr3(char **lvl, const int height, const int width){
 	lvl[11][0] = '#';
 	lvl[11][1] = '#';
 	for (int j = 6; j <= 9; j++)
 		lvl[12][j] = '#';
 	for (int j = 8; j <= 12; j++)
 		lvl[11][j] = '#';
-	for (int j = 14; j < width; j++)
+	for (int j = 16; j < width; j++)
 		lvl[13][j] = '#';
 }
-void setLevel0Scr4(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j < 3; j++)
-		lvl[13][j] = '#';
+void setLevel0Scr4(char **lvl, const int height, const int width){
+	for (int j = 0; j <= 3; j++)
+		lvl[13][j] = 'X';
 	for (int j = 3; j <= 7; j++)
+		lvl[11][j] = 'X';
+	for (int j = 12; j <= 15; j++)
+		lvl[12][j] = 'X';
+}
+void setLevel0Scr5(char **lvl, const int height, const int width){
+	for (int j = 0; j <= 2; j++)
+		lvl[13][j] = 'X';
+	for (int j = 4; j <= 6; j++)
+		lvl[11][j] = 'X';
+	for (int j = 10; j <= 14; j++)
+		lvl[13][j] = 'X';
+	lvl[11][17] = 'X';
+}
+void setLevel0Scr6(char **lvl, const int height, const int width){
+	for (int j = 0; j <= 2; j++)
+		lvl[11][j] = 'X';
+	for (int j = 3; j <= 5; j++)
+		lvl[13][j] = 'X';
+	for (int j = 11; j < width; j++)
 		lvl[11][j] = '#';
-	lvl[12][8] = '#';
-	lvl[11][9] = '#';
 
-	for (int j = 11; j <= 13; j++)
-		lvl[12][j] = '#';
-}
-void setLevel0Scr5(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j < 6; j++)
-		lvl[8][j] = '#';
-
-	for (int j = 7; j < 12; j++)
-		lvl[13][j] = '#';
-	for (int j = 13; j < width; j++)
-		lvl[12][j] = '#';
-
-	for (int i = 10; i < 12; i++)
-		lvl[i][10] = 'L';
-}
-void setLevel0Scr6(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j < 6; j++)
-		lvl[8][j] = '#';
-
-	for (int j = 7; j < 12; j++)
-		lvl[13][j] = '#';
-	for (int j = 13; j < width; j++)
-		lvl[12][j] = '#';
-
-	for (int i = 10; i < 12; i++)
-		lvl[i][10] = 'L';
+	for (int i = 11; i < height; i++)
+		lvl[i][9] = 'L';
 }
 //==============================================================================================
 // Setting BackGround and Boxes of level 1
@@ -393,24 +378,11 @@ void setLevel1Scr6(char **lvl, const int height, const int width)
 }
 //==============================================================================================
 
-void initialFlyer(float flyerTime[], bool flyerActive[], int CCount)
-{
-	for (int i = 0; i < CCount; i++)
-		flyerActive[i] = false;
-	for (int i = 0; i < CCount; i++)
-		flyerTime[i] = 1 + rand() % 5;
-}
-
 void updateFlyer(float flyerX[], float flyerY[], float flyerBaseY[], float flyerVX[], float flyerVY[],
-				 float flyerTime[], bool flyerActive[], const int CCount, const float levelTime, const int screen_x)
-{
-
-	for (int i = 0; i < CCount; i++)
-	{
-		if (!flyerActive[i])
-		{
-			if (levelTime >= flyerTime[i])
-			{
+				 float flyerTime[], bool flyerActive[], const int CCount, const float levelTime, const int screen_x){
+    for (int i = 0; i < CCount; i++){
+		if (!flyerActive[i]){
+			if (levelTime >= flyerTime[i]){
 				flyerActive[i] = true;
 				bool fromRight = (rand() % 2 == 0);
 				flyerX[i] = fromRight ? screen_x : -80;
@@ -434,8 +406,7 @@ void updateFlyer(float flyerX[], float flyerY[], float flyerBaseY[], float flyer
 	}
 }
 
-int movingTowards(float &player_x, const int screen_x, const int PlayerWidth)
-{
+int movingTowards(float &player_x, const int screen_x, const int PlayerWidth){
 
 	if (screen_x - (player_x + PlayerWidth) < 0)
 		return 1; // means move to right side screen
@@ -450,9 +421,8 @@ void clearLevel(char **lvl, const int height, const int width)
 		for (int j = 0; j < width; j++)
 			lvl[i][j] = ' ';
 }
-void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite,
-				   const int height, const int width, const int cell_size)
-{
+void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite, Sprite &crackedBlockSprite, Sprite &ladderSprite,
+				   const int height, const int width, const int cell_size, float crackedOffset[][18]){
 	window.draw(bgSprite);
 	for (int i = 0; i < height; i++)
 	{
@@ -464,18 +434,23 @@ void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &b
 				blockSprite.setPosition(j * cell_size, i * cell_size);
 				window.draw(blockSprite);
 				break;
+			case 'X':
+                crackedBlockSprite.setPosition(j * cell_size, i * cell_size + crackedOffset[i][j]);
+                window.draw(crackedBlockSprite);
+                break;
+			case 'L':
+                ladderSprite.setPosition(j * cell_size, i * cell_size);
+                window.draw(ladderSprite);
+                break;	
 			}
 		}
 	}
 }
-void loadScreen(int level, int currentScreen, char **lvl, const int height, const int width)
-{
+void loadScreen(int level, int currentScreen, char **lvl, const int height, const int width){
 	clearLevel(lvl, height, width); // reset everything to ' '
 
-	if (level == 0)
-	{
-		switch (currentScreen)
-		{
+	if (level == 0){
+		switch (currentScreen){
 		case 0:
 			setLevel0Scr0(lvl, height, width);
 			break;
@@ -499,10 +474,8 @@ void loadScreen(int level, int currentScreen, char **lvl, const int height, cons
 			break;
 		}
 	}
-	else if (level == 1)
-	{
-		switch (currentScreen)
-		{
+	else if (level == 1){
+		switch (currentScreen){
 		case 0:
 			setLevel1Scr0(lvl, height, width);
 			break;
@@ -543,7 +516,7 @@ bool isSolid(char **lvl, int row, int col, const int height, const int width)
 {
 	if (row < 0 || row >= height || col < 0 || col >= width || lvl[row][col] == ' ')
 		return false;
-	return lvl[row][col] == '#';
+	return lvl[row][col] == '#' || lvl[row][col] == 'X' || lvl[row][col] == 'L';
 }
 
 void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, bool &crouchPressed,
@@ -617,7 +590,7 @@ void tryCrouch(bool &crouchPressed, bool &onGround, bool &crouching)
 }
 
 void player_gravity(char **lvl, float &velocityY, bool &onGround, const float gravity, const float terminal_Velocity, const float player_x, float &player_y,
-					const int cell_size, const int Pheight, const int Pwidth, const int height, const int width)
+					const int cell_size, const int Pheight, const int Pwidth, const int height, const int width, float crackedOffset[][18])
 {
 
 	float newY = player_y + velocityY;
@@ -635,6 +608,30 @@ void player_gravity(char **lvl, float &velocityY, bool &onGround, const float gr
 			velocityY = 0;
 			onGround = true;
 			return;
+		}
+		// Check collision with moving cracked girders
+		float oldFeet = player_y + Pheight;
+		float newFeet = newY + Pheight;
+
+		for (int i = 0; i < height; i++){
+   			for (int j = 0; j < width; j++){
+        		if (lvl[i][j] == 'X'){
+            		float tileLeft = j * cell_size;
+            		float tileRight = tileLeft + cell_size;
+            		float tileTop = i * cell_size + crackedOffset[i][j];
+
+            		bool horizontalOverlap = player_x < tileRight && player_x + Pwidth > tileLeft;
+
+                    bool verticalCollision = oldFeet <= tileTop + 1.5f && newFeet >= tileTop - 1.5f;
+
+           			if (horizontalOverlap && verticalCollision){
+               			player_y = tileTop - Pheight;
+                		velocityY = 0;
+                		onGround = true;
+                		return;
+					}
+				}
+			}
 		}
 	}
 	// in the air
@@ -709,10 +706,68 @@ void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[], Tex
 	}
 }
 
+bool getCrackedTileUnderPlayer(char **lvl, float player_x, float player_y, int PlayerWidth, int PlayerHeight,int cell_size,
+    float crackedOffset[][18], int &row, int &col){
+
+    float playerFeet = player_y + PlayerHeight;
+
+    // Use player's horizontal centre to identify the tile
+    col = (int)(player_x + PlayerWidth / 2) / cell_size;
+
+    for (int i = 0; i < 14; i++){
+        if (col < 0 || col >= 18)
+            return false;
+
+        if (lvl[i][col] == 'X'){
+            float tileTop = i * cell_size + crackedOffset[i][col];
+            if (abs(playerFeet - tileTop) <= 1.5f){
+                row = i;
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+void updateCrackedGirders(char **lvl, float crackedOffset[][18], bool crackedFalling[][18], float &player_x, float &player_y, int PlayerWidth, int PlayerHeight, int cell_size)
+{
+    int row = -1;
+    int col = -1;
+
+    bool standingOnCracked = getCrackedTileUnderPlayer(lvl, player_x, player_y,PlayerWidth, PlayerHeight,cell_size, crackedOffset, row, col);
+
+    // Start falling when the player touches the tile
+    if (standingOnCracked){
+        crackedFalling[row][col] = true;
+    }
+    // Move every activated cracked tile down
+    for (int i = 0; i < 14; i++){
+        for (int j = 0; j < 18; j++){
+            if (crackedFalling[i][j]){
+                crackedOffset[i][j] += 1.f;
+
+                // Carry the player along with this tile
+                if (standingOnCracked && row == i && col == j){
+                    player_y += 1.f;
+                }
+
+                // Remove the tile after it falls off the screen
+                if (i * cell_size + crackedOffset[i][j] >= screen_y){
+                    lvl[i][j] = ' ';
+                    crackedFalling[i][j] = false;
+                    crackedOffset[i][j] = 0;
+                }
+            }
+        }
+    }
+}
+
+
 int main()
 {
-	// Keep the window at 1024 x 768 and reserve its bottom 120 pixels for the HUD.
-	const int hudHeight = 120;
+	// Keep the window at 1024 x 768 and reserve its bottom 130 pixels for the HUD.
+	const int hudHeight = 140;
 	RenderWindow window(VideoMode(screen_x, screen_y), "VICE: Project Doom", Style::Resize);
 
 	// The game view uses the upper part of the window; the HUD gets its own bottom view.
@@ -749,10 +804,14 @@ int main()
 			// tileTex[L][S].loadFromFile("Data/tilesL" + to_string(L + 1) + "Scr" + to_string(S) + ".png");
 		}
 	}
-	Texture blockTex;
-	Sprite bgSprite, blockSprite;
+	Texture blockTex, crackedBlockTex, ladderTex;
+	Sprite bgSprite, blockSprite, crackedBlockSprite, ladderSprite;
 	blockTex.loadFromFile("Data/girder.png");
 	blockSprite.setTexture(blockTex);
+	crackedBlockTex.loadFromFile("Data/girder_cracked.png");
+	crackedBlockSprite.setTexture(crackedBlockTex);
+	ladderTex.loadFromFile("Data/ladder.png");
+	ladderSprite.setTexture(ladderTex);
 
 	// music
 	Music lvlMusic;
@@ -810,7 +869,7 @@ int main()
 	const float whipRange = 90.f;
 	const float whipThickness = 40.f;
 	const int whipActiveFrom = 1;
-	const bool ShowHitBox = true;
+
 	float velocityY = 0;
 	bool onGround = false;
 	bool moving = false;
@@ -850,10 +909,10 @@ int main()
 	
 	CrawlerTexture.loadFromFile("Data/crawler.png");
 	for(int i=0; i<4; i++){
-	            CrawlerSprite[i].setTexture(CrawlerTexture);
-	            CrawlerSprite[i].setScale(0.2,0.2);
-	            CrawlerSprite[i].setPosition(Crawler_x[i], Crawler_y[i]);
-	            Crawler_width[i]=CrawlerSprite[i].getGlobalBounds().width;
+	    CrawlerSprite[i].setTexture(CrawlerTexture);
+        CrawlerSprite[i].setScale(1.0,1.0);
+        CrawlerSprite[i].setPosition(Crawler_x[i], Crawler_y[i]);
+        Crawler_width[i]=CrawlerSprite[i].getGlobalBounds().width;
 	}
 
 	//Blue Jumping Data
@@ -872,13 +931,13 @@ int main()
 	int BlueJumping_width[5];
 	int BlueJumping_Route[2]={0,1};
 
-        BlueJumpingTexture.loadFromFile("Data/blue_jumper.png");\
-        for(int i=0; i<5; i++){
-                  BlueJumpingSprite[i].setTexture(BlueJumpingTexture);
-                  BlueJumpingSprite[i].setScale(0.3,0.3);
-	          BlueJumping_width[i]=BlueJumpingSprite[i].getGlobalBounds().width;
-	          BlueJumpingSprite[i].setPosition(BlueJumping_x[i], BlueJumping_y[i]);  
-        }
+    BlueJumpingTexture.loadFromFile("Data/blue_jumper.png");\
+    for(int i=0; i<5; i++){
+    	BlueJumpingSprite[i].setTexture(BlueJumpingTexture);
+        BlueJumpingSprite[i].setScale(1.0,1.0);
+	    BlueJumping_width[i]=BlueJumpingSprite[i].getGlobalBounds().width;
+	    BlueJumpingSprite[i].setPosition(BlueJumping_x[i], BlueJumping_y[i]);  
+    }
         
 	
 	// Flyer enemy data
@@ -888,15 +947,18 @@ int main()
 	flyerSprite.setTexture(flyerTex);
 	flyerSprite.setScale(0.25f, 0.25f);
 
-	const int CCount = 4;
-	float flyerX[CCount], flyerY[CCount];
-	float flyerBaseY[CCount];
-	float flyerVX[CCount], flyerVY[CCount];
-	float flyerTime[CCount];
-	bool flyerActive[CCount];
+	const int FCount = 4;
+	float flyerX[FCount], flyerY[FCount];
+	float flyerBaseY[FCount];
+	float flyerVX[FCount], flyerVY[FCount];
+	float flyerTime[FCount];
+	bool flyerActive[FCount];
 	Clock levelClock;
 
-	initialFlyer(flyerTime, flyerActive, CCount);
+	for (int i = 0; i < FCount; i++)
+		flyerActive[i] = false;
+	for (int i = 0; i < FCount; i++)
+		flyerTime[i] = 1 + rand() % 5;
 
 	Sprite PlayerSprite;
 	PlayerSprite.setTexture(standTex);
@@ -920,6 +982,10 @@ int main()
 		for (int j = 0; j < width; j++)
 			lvl[i][j] = ' ';
 
+	//cracked block data
+	float crackedOffset[14][18] = {0};
+    bool crackedFalling[14][18] = {false};		
+
 	goToScreen(currentLevel, currentScreen, lvl, height, width, bgSprite, bgTex);
 
 	// main loop
@@ -941,7 +1007,7 @@ int main()
                                               }
                                               else if (Crawler_screen[i]==Crawler_Route[i]+1 && Crawler_x[i]>=Crawler_minx[i]) {
                                                       Crawler_speed[i]=-3;
-                                                      CrawlerSprite[i].setScale(-0.2,0.2);
+                                                      CrawlerSprite[i].setScale(-1.0,1.0);
                                               }
                                     } 
                                     else{
@@ -951,7 +1017,7 @@ int main()
                                               }
                                               else if (Crawler_screen[i]==Crawler_Route[i] && Crawler_x[i]<=Crawler_maxx[i]){
                                                       Crawler_speed[i]=3;
-                                                      CrawlerSprite[i].setScale(0.2,0.2);
+                                                      CrawlerSprite[i].setScale(1.0,1.0);
                                               }
                                     }
                           }
@@ -959,11 +1025,11 @@ int main()
                                     if(Crawler_x[i]+Crawler_width[i]>=Crawler_minx[i]){
                                               Crawler_speed[i]=-3;
                                               //CrawlerTexture.loadFromFile("Data/spiked_crawler_left.png");
-                                              CrawlerSprite[i].setScale(-0.2,0.2);
+                                              CrawlerSprite[i].setScale(-1.0,1.0);
                                     }
                                     else if(Crawler_x[i]<=Crawler_maxx[i]){
                                             Crawler_speed[i]=3;
-                                            CrawlerSprite[i].setScale(0.2,0.2);
+                                            CrawlerSprite[i].setScale(1.0,1.0);
                                             //CrawlerTexture.loadFromFile("Data/spiked_crawler.png");
                                     }
                           }
@@ -981,7 +1047,7 @@ int main()
                                               }
                                               else if (BlueJumping_screen[i]==BlueJumping_Route[i]+1 && BlueJumping_x[i]>=BlueJumping_minx[i]) {
                                                       BlueJumping_speed[i]=-3;
-                                                      BlueJumpingSprite[i].setScale(0.3,0.3);
+                                                      BlueJumpingSprite[i].setScale(-1.0,1.0);
                                               }
                                     } 
                                     else{
@@ -991,18 +1057,18 @@ int main()
                                               }
                                               else if (BlueJumping_screen[i]==BlueJumping_Route[i] && BlueJumping_x[i]<=BlueJumping_maxx[i]){
                                                       BlueJumping_speed[i]=3;
-                                                      BlueJumpingSprite[i].setScale(-0.3,0.3);
+                                                      BlueJumpingSprite[i].setScale(1.0,1.0);
                                               }
                                     }
                           }
                           else{
                                     if(BlueJumping_x[i]+BlueJumping_width[i]>=BlueJumping_maxx[i]){
                                               BlueJumping_speed[i]=-3;
-                                              BlueJumpingSprite[i].setScale(0.3,0.3);
+                                              BlueJumpingSprite[i].setScale(-1.0,1.0);
                                     }
                                     else if(BlueJumping_x[i]<=BlueJumping_minx[i]){
                                             BlueJumping_speed[i]=3;
-                                            BlueJumpingSprite[i].setScale(-0.3,0.3);
+                                            BlueJumpingSprite[i].setScale(1.0,1.0);
                                     }
                           }
                 }	
@@ -1058,8 +1124,15 @@ int main()
 				player_x = 0; // first screen: wall (can't go back a level)
 		}
 
-		if (changed)
-		goToScreen(currentLevel, currentScreen, lvl, height, width, bgSprite, bgTex);
+		if (changed){
+    		for (int i = 0; i < height; i++){
+        		for (int j = 0; j < width; j++){
+            		crackedOffset[i][j] = 0;
+            		crackedFalling[i][j] = false;
+				}
+			}
+			goToScreen(currentLevel, currentScreen, lvl, height, width, bgSprite, bgTex);
+		}
 
 		startAttack(attackPressed, attacking, attackFrame, attackClock, currentWeapon);
 		updateAttack(attacking, attackFrame, attackClock, whipFrameDuration, whipFrames);
@@ -1067,13 +1140,16 @@ int main()
 		tryCrouch(crouchPressed, onGround, crouching);
 
 		player_gravity(lvl, velocityY, onGround, gravity, terminal_Velocity, player_x, player_y,
-					   cell_size, PlayerHeight, PlayerWidth, height, width);
+					   cell_size, PlayerHeight, PlayerWidth, height, width, crackedOffset);
+
+		updateCrackedGirders( lvl, crackedOffset, crackedFalling, player_x, player_y, PlayerWidth, PlayerHeight, cell_size);			   
+
         for(int i=0; i<4; i++)
 		      if(currentScreen==Crawler_screen[i]){
-		            player_gravity(lvl, Crawler_velocityY[i], Crawler_onGround[i], gravity, terminal_Velocity, Crawler_x[i], Crawler_y[i], cell_size, Crawler_height[i], Crawler_width[i], height, width);}
+		            player_gravity(lvl, Crawler_velocityY[i], Crawler_onGround[i], gravity, terminal_Velocity, Crawler_x[i], Crawler_y[i], cell_size, Crawler_height[i], Crawler_width[i], height, width, crackedOffset);}
 	      for(int i=0; i<5; i++)
 	              if(currentScreen==BlueJumping_screen[i]){
-		            player_gravity(lvl, BlueJumping_velocityY[i], BlueJumping_onGround[i], gravity, terminal_Velocity, BlueJumping_x[i], BlueJumping_y[i], cell_size, BlueJumping_height[i], BlueJumping_width[i], height, width);
+		            player_gravity(lvl, BlueJumping_velocityY[i], BlueJumping_onGround[i], gravity, terminal_Velocity, BlueJumping_x[i], BlueJumping_y[i], cell_size, BlueJumping_height[i], BlueJumping_width[i], height, width, crackedOffset);
 		      if (BlueJumping_onGround[i]) {
                               BlueJumping_velocityY[i]=-15.f;
                               BlueJumping_onGround[i]=false;
@@ -1083,7 +1159,7 @@ int main()
 						animationFrameDuration, moving, facingRight, attacking, attackFrame, crouching, player_x, player_y, PlayerWidth);
 
 		float levelTime = levelClock.getElapsedTime().asSeconds();
-		updateFlyer(flyerX, flyerY, flyerBaseY, flyerVX, flyerVY, flyerTime, flyerActive, CCount, levelTime, screen_x);
+		updateFlyer(flyerX, flyerY, flyerBaseY, flyerVX, flyerVY, flyerTime, flyerActive, FCount, levelTime, screen_x);
 
 		PlayerSprite.setPosition(player_x, player_y);
 
@@ -1095,9 +1171,9 @@ int main()
 		// Draw the game inside the upper viewport.
 		window.clear();
 		window.setView(gameView);
-		display_level(window, lvl, bgSprite, blockSprite, height, width, cell_size);
+		display_level(window, lvl, bgSprite, blockSprite, crackedBlockSprite, ladderSprite, height, width, cell_size, crackedOffset);
 
-		for (int i = 0; i < CCount; i++)
+		for (int i = 0; i < FCount; i++)
 		{
 			if (flyerActive[i])
 			{
@@ -1124,7 +1200,7 @@ int main()
 		float crawlerW = flyerTex.getSize().x * 0.25f;
 		float crawlerH = flyerTex.getSize().y * 0.25f;
 		if (touchingCrawler(player_x, player_y, PlayerWidth, PlayerHeight,
-							flyerX, flyerY, flyerActive, CCount, crawlerW, crawlerH))
+							flyerX, flyerY, flyerActive, FCount, crawlerW, crawlerH))
 			hurtPlayer(health, lives, maxHealth, enemyDamage, damageClock, damageCooldown);
 
 		// TEMPLATE: enemy ko hit karne par (jab enemy ka health system add ho)
@@ -1148,11 +1224,7 @@ int main()
 
 		// Draw the footer in its own bottom viewport, above all game objects.
 		window.setView(hudView);
-		draw_hud(window, hudTex, screen_x, screen_y, hudHeight,
-				 score, timeLeft, lives, health, maxHealth,
-				 enemyHealth, maxEnemyHealth,
-				 level, stage, currentWeapon,
-				 ammoMagnum, grenades, ringCount);
+		draw_hud(window, hudTex, screen_x, screen_y, hudHeight, score, timeLeft, lives, health, maxHealth, enemyHealth, maxEnemyHealth, level, stage, currentWeapon, ammoMagnum, grenades, ringCount);
         
 
 		window.display();
