@@ -24,8 +24,7 @@ string pad_number(int value, int digits)
 
 // hud_black.png ek sprite sheet hai (8x8 ke tiles). Yeh function batata hai
 // ke koi character sheet mein kahan hai (srcX, srcY = pixels mein)
-void findGlyph(char c, int &srcX, int &srcY)
-{
+void findGlyph(char c, int &srcX, int &srcY){
 	if (c >= '0' && c <= '9')       // digits: 1st row of numbers
 	{
 		srcX = (c - '0') * 8;
@@ -303,78 +302,57 @@ void setLevel0Scr6(char **lvl, const int height, const int width){
 //==============================================================================================
 // Setting BackGround and Boxes of level 1
 //==============================================================================================
-void setLevel1Scr0(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j <= 12; j++)
-		lvl[10][j] = '#';
-	for (int j = 12; j < width; j++)
-		lvl[9][j] = '#';
+void setLevel1Scr0(char **lvl, const int height, const int width){
+	for (int j = 0; j < width; j++)
+		lvl[12][j] = 'G';
 }
-void setLevel1Scr1(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j <= 4; j++)
-		lvl[9][j] = '#';
+void setLevel1Scr1(char **lvl, const int height, const int width){
+	for (int j = 1; j <= 15; j++)
+		lvl[12][j] = 'G';
 
-	for (int j = 7; j <= 10; j++)
-		lvl[11][j] = '#';
+	for (int j = 7; j <= 15; j++)
+		lvl[8][j] = 'T';
+	
+}
+void setLevel1Scr2(char **lvl, const int height, const int width){
+	for (int j = 2; j <= 8; j++)
+		lvl[9][j] = 'G';
 	for (int j = 11; j < width; j++)
-		lvl[10][j] = '#';
+		lvl[10][j] = 'G';
+	for(int j = 11; j <= 15; j++)
+		lvl[7][j] = 'T';
 }
-void setLevel1Scr2(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j <= 2; j++)
-		lvl[10][j] = '#';
-	for (int j = 4; j < width; j++)
-		lvl[9][j] = '#';
+void setLevel1Scr3(char **lvl, const int height, const int width){
+	lvl[11][0] = 'G';
+	lvl[11][1] = 'G';
+	for (int j = 7; j <= 12; j++)
+		lvl[12][j] = 'G';
+	for (int j = 7; j <= 12; j++)
+		lvl[6][j] = 'T';
+	lvl[10][15] = 'G';
+	lvl[10][16] = 'G';
+
+	lvl[5][17] = 'G';
 }
-void setLevel1Scr3(char **lvl, const int height, const int width)
-{
-	lvl[9][0] = '#';
-	lvl[9][1] = '#';
-	for (int j = 4; j <= 8; j++)
-		lvl[10][j] = '#';
-	for (int j = 7; j <= 10; j++)
-		lvl[9][j] = '#';
+void setLevel1Scr4(char **lvl, const int height, const int width){
+	for (int j = 0; j <= 7 ; j++)
+		lvl[5][j] = 'G';
+	for (int j = 11; j < width; j++)
+		lvl[12][j] = 'G';
+	for (int j = 4; j <= 9; j++)
+		lvl[9][j] = 'G';	
 	for (int j = 14; j < width; j++)
-		lvl[11][j] = '#';
+		lvl[7][j] = 'T';
 }
-void setLevel1Scr4(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j < 3; j++)
-		lvl[11][j] = '#';
-	for (int j = 3; j <= 7; j++)
-		lvl[9][j] = '#';
-	lvl[10][8] = '#';
-	lvl[9][9] = '#';
-
-	for (int j = 11; j <= 13; j++)
-		lvl[10][j] = '#';
-}
-void setLevel1Scr5(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#';
-
-	for (int j = 7; j < 12; j++)
-		lvl[11][j] = '#';
-	for (int j = 13; j < width; j++)
-		lvl[10][j] = '#';
-
-	for (int i = 10; i < 12; i++)
-		lvl[i][10] = 'L';
-}
-void setLevel1Scr6(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#';
-
-	for (int j = 7; j < 12; j++)
-		lvl[11][j] = '#';
-	for (int j = 13; j < width; j++)
-		lvl[10][j] = '#';
-
-	for (int i = 10; i < 12; i++)
-		lvl[i][10] = 'L';
+void setLevel1Scr5(char **lvl, const int height, const int width){
+	for (int j = 0; j < 4; j++)
+		lvl[12][j] = 'G';
+	for (int j = 3; j <= 14; j++)
+		lvl[6][j] = 'G';
+	for (int j = 7; j <= 16; j++)
+		lvl[13][j] = 'G';
+	for(int j = 10; j < height; j++)
+		lvl[j][6] = 'L';
 }
 //==============================================================================================
 
@@ -421,7 +399,7 @@ void clearLevel(char **lvl, const int height, const int width)
 		for (int j = 0; j < width; j++)
 			lvl[i][j] = ' ';
 }
-void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite, Sprite &crackedBlockSprite, Sprite &ladderSprite,
+void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite, Sprite &crackedBlockSprite, Sprite &ladderSprite, Sprite &girnder1Sprite,
 				   const int height, const int width, const int cell_size, float crackedOffset[][18]){
 	window.draw(bgSprite);
 	for (int i = 0; i < height; i++)
@@ -441,11 +419,16 @@ void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &b
 			case 'L':
                 ladderSprite.setPosition(j * cell_size, i * cell_size);
                 window.draw(ladderSprite);
-                break;	
-			}
+                break;
+			case 'G':
+                girnder1Sprite.setPosition(j * cell_size, i * cell_size);
+                window.draw(girnder1Sprite);
+                break;
+			
 		}
 	}
 }
+				   }
 void loadScreen(int level, int currentScreen, char **lvl, const int height, const int width){
 	clearLevel(lvl, height, width); // reset everything to ' '
 
@@ -494,9 +477,6 @@ void loadScreen(int level, int currentScreen, char **lvl, const int height, cons
 		case 5:
 			setLevel1Scr5(lvl, height, width);
 			break;
-		case 6:
-			setLevel1Scr6(lvl, height, width);
-			break;
 		}
 	}
 }
@@ -516,7 +496,7 @@ bool isSolid(char **lvl, int row, int col, const int height, const int width)
 {
 	if (row < 0 || row >= height || col < 0 || col >= width || lvl[row][col] == ' ')
 		return false;
-	return lvl[row][col] == '#' || lvl[row][col] == 'X' || lvl[row][col] == 'L';
+	return lvl[row][col] == '#' || lvl[row][col] == 'X' || lvl[row][col] == 'L' || lvl[row][col] == 'G' || lvl[row][col] == 'T';
 }
 
 void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, bool &crouchPressed,
@@ -547,6 +527,9 @@ void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, 
 				currentWeapon = 2;          // Grenades
 			if (ev.key.code == Keyboard::RShift)
 				currentWeapon = (currentWeapon + 1) % 3;
+			if(ev.key.code==Keyboard::F){
+		                     attackPressed=true;
+			  }
 			// TEST KEY: H dabao to player ko damage lagta hai (enemy add hone par hata dena)
 			if (ev.key.code == Keyboard::H)
 				hurtPressed = true;
@@ -671,14 +654,15 @@ void updateAttack(bool &attacking, int &attackFrame, Clock &attackClock, const f
 	}
 }
 // ANIMATION
-void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[], Texture runTex[], Texture whipTex[], int &frame,
-					 Clock &animationClock, const float frameDuration,
-					 bool moving, bool facingRight, bool attacking, int attackFrame, bool &crouching, float player_x, float player_y, int playerWidth)
-{
+void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[], Texture runTex[], Texture whipTex[], Texture &gunTex, bool shooting, Texture generadeTex[], bool generade, int generadeFrame, int &frame, Clock &animationClock, const float frameDuration, bool moving, bool facingRight, bool attacking, int attackFrame, bool &crouching, float player_x, float player_y, int playerWidth){
 	if (attacking)
 		sprite.setTexture(whipTex[attackFrame], true);
 	else if (crouching)
 		sprite.setTexture(crouchTex[frame]);
+	else if(shooting)
+                  sprite.setTexture(gunTex, true);
+        else if(generade)
+                  sprite.setTexture(generadeTex[generadeFrame], true);
 	else if (moving)
 	{
 		if (animationClock.getElapsedTime().asSeconds() >= frameDuration)
@@ -804,15 +788,16 @@ int main()
 			// tileTex[L][S].loadFromFile("Data/tilesL" + to_string(L + 1) + "Scr" + to_string(S) + ".png");
 		}
 	}
-	Texture blockTex, crackedBlockTex, ladderTex;
-	Sprite bgSprite, blockSprite, crackedBlockSprite, ladderSprite;
+	Texture blockTex, crackedBlockTex, ladderTex, girder1Tex;
+	Sprite bgSprite, blockSprite, crackedBlockSprite, ladderSprite, girder1Sprite;
 	blockTex.loadFromFile("Data/girder.png");
 	blockSprite.setTexture(blockTex);
 	crackedBlockTex.loadFromFile("Data/girder_cracked.png");
 	crackedBlockSprite.setTexture(crackedBlockTex);
 	ladderTex.loadFromFile("Data/ladder.png");
 	ladderSprite.setTexture(ladderTex);
-
+	girder1Tex.loadFromFile("Data/girder1.png");
+	girder1Sprite.setTexture(girder1Tex);
 	// music
 	Music lvlMusic;
 	// lvlMusic.openFromFile("Data/mus.ogg");
@@ -885,6 +870,47 @@ int main()
 	Texture whipTex[4];
 	for (int i = 0; i < 4; i++)
 		whipTex[i].loadFromFile("Quinn_Hart_sprites/facing_right/row03_0" + to_string(i + 1) + "_right.png");
+	Texture gunTex;
+	  gunTex.loadFromFile("Data/playerGunRight.png");
+	  bool shooting=false;
+	  Clock shootClock;
+	  const float shootDuration=0.25f;
+	  
+	  Texture bulletTex;
+	  bulletTex.loadFromFile("Data/bullet.png");
+	  Sprite Bullet;
+	  Bullet.setTexture(bulletTex);
+	  Bullet.setScale(2.5f,2.5f);
+	  float bullet_x=0;
+	  float bullet_y=0;
+	  float bullet_speed=700;
+	  bool bullet_active=false;
+	  bool bullet_right=true;
+	  
+	  Texture generadeTex[4];
+	  for(int i=0; i<4; i++)
+	          generadeTex[i].loadFromFile("Data/playerGenerade"+to_string(i+1)+".png");
+	  bool generade=false;
+	  const float generadeDuration=0.75;
+	  
+	  Texture GeneradeTex[8];
+	  for(int i=0; i<8; i++)
+	            GeneradeTex[i].loadFromFile("Data/generade"+to_string(i+1)+".png");
+	  Sprite Generade;
+	  Generade.setTexture(GeneradeTex[0]);
+	  Generade.setScale(4.f,4.f);
+	  float generade_x=0;
+	  float generade_y=0;
+	  float generade_vx=0;
+	  float generade_vy=0;
+	  bool generade_active=false;
+	  bool generade_thrown=true;
+	  bool generade_right=true;
+	  int generade_spinframe=0;
+	  Clock generadeSpinClock;
+	  float generade_gravity=1400;
+	  float generade_throwx=450;
+	  float generade_throwy=-700;
 
 	Texture crouchTex[5];
 	for (int i = 0; i < 5; i++)
@@ -906,6 +932,7 @@ int main()
 	int Crawler_screen[4]={0,1,2,3};
 	int Crawler_width[4];
 	int Crawler_Route[2]={0,1};
+	bool Crawler_alive[4]={true, true, true, true};
 	
 	CrawlerTexture.loadFromFile("Data/crawler.png");
 	for(int i=0; i<4; i++){
@@ -930,8 +957,9 @@ int main()
 	bool BlueJumping_onGround[5]={false,false,false,false,false};
 	int BlueJumping_width[5];
 	int BlueJumping_Route[2]={0,1};
+	bool BlueJumping_alive[5]={true, true, true, true, true};
 
-    BlueJumpingTexture.loadFromFile("Data/blue_jumper.png");\
+    BlueJumpingTexture.loadFromFile("Data/blue_jumper.png");
     for(int i=0; i<5; i++){
     	BlueJumpingSprite[i].setTexture(BlueJumpingTexture);
         BlueJumpingSprite[i].setScale(1.0,1.0);
@@ -1082,7 +1110,102 @@ int main()
 
 		handleEvents(window, jumpPressed, attackPressed, crouchPressed, currentWeapon, hurtPressed);
 		handleMovement(player_x, horizontalSpeed, deltaTime, moving, facingRight, PlayerWidth);
-
+		
+		if(attackPressed==true && currentWeapon==1){
+			  shooting=true;
+			  shootClock.restart();
+			  bullet_active=true;
+			  bullet_y=player_y+10;
+			  bullet_right=facingRight;
+			  if(facingRight)
+			            bullet_x=player_x+PlayerWidth;
+			  else
+			            bullet_x=player_x-20;
+			  ammoMagnum--;
+		  }
+		  
+		  if(shooting==true && shootClock.getElapsedTime().asSeconds()>=shootDuration)
+                          shooting = false;
+                          
+                  if(bullet_active==true){
+                          if(bullet_right)
+                                          bullet_x+=bullet_speed*deltaTime;
+                          else
+                                          bullet_x-=bullet_speed*deltaTime;
+                          if (bullet_x<-100 || bullet_x>screen_x+100)
+                                    bullet_active=false;
+                          Bullet.setPosition(bullet_x, bullet_y);
+                          for(int i=0; i<4; i++){
+                                    if(Crawler_alive[i]==false || currentScreen!=Crawler_screen[i])
+                                                continue;
+                                    if(Bullet.getGlobalBounds().intersects(CrawlerSprite[i].getGlobalBounds())){
+                                                Crawler_alive[i]=false;
+                                                bullet_active=false;
+                                                score+=100;
+                                                break;
+                                    }
+                          }
+                          for(int i=0; i<5; i++){
+                                    if(BlueJumping_alive[i]==false || currentScreen!=BlueJumping_screen[i])
+                                                continue;
+                                    if(Bullet.getGlobalBounds().intersects(BlueJumpingSprite[i].getGlobalBounds())){
+                                                BlueJumping_alive[i]=false;
+                                                bullet_active=false;
+                                                score+=100;
+                                                break;
+                                    }
+                          }
+                  }
+                   if(ammoMagnum<=0){
+                          bullet_active=false;
+                          ammoMagnum=0;
+                  }
+                  
+                  if(attackPressed==true && currentWeapon==2 && generade_active==false && generade==false && grenades>0){
+                          generade=true;
+                          generade_thrown=false;
+                          shootClock.restart();
+                  }
+                  if(generade==true && shootClock.getElapsedTime().asSeconds()>=generadeDuration)
+                          generade=false;
+                  int generadeFrame = (int)(shootClock.getElapsedTime().asSeconds() / (generadeDuration / 4.f));
+                  if (generadeFrame > 3)
+                          generadeFrame = 3;
+                          
+                  if(generade==true && generade_thrown==false && generadeFrame>=3){
+                          generade_thrown=true;
+                          generade_active=true;
+                          generade_right=facingRight;
+                          if(facingRight){
+                                    generade_x=player_x+PlayerWidth;
+                                    generade_vx=generade_throwx;
+                          }
+                          else{
+                                    generade_x=player_x-30;
+                                    generade_vx=-generade_throwx;
+                          }
+                          generade_y=player_y+10;
+                          generade_vy=generade_throwy;
+                          grenades--;
+                  }
+                  if(generade_active==true){
+                          generade_vy+=generade_gravity*deltaTime;
+                          generade_x+=generade_vx*deltaTime;
+                          generade_y+=generade_vy*deltaTime;
+                          if (generadeSpinClock.getElapsedTime().asSeconds()>=0.05f){
+                                      generade_spinframe=(generade_spinframe+1)%8;
+                                      Generade.setTexture(GeneradeTex[generade_spinframe], true);
+                                      generadeSpinClock.restart();
+                          }
+                          if(generade_x<-100 || generade_x>screen_x+100 || generade_y>screen_y+100)
+                                      generade_active=false;
+                  }
+                  if(grenades<0){
+                          grenades=0;
+                          generade_active=false;
+                          generade_thrown=false;
+                          generade=false;
+                  }
 		if (attacking && onGround)
 			moving = false;
 
@@ -1155,7 +1278,7 @@ int main()
                               BlueJumping_onGround[i]=false;
                       }
 	        }	   
-		updateAnimation(PlayerSprite, standTex, crouchTex, runTex, whipTex, frame, animationClock,
+		updateAnimation(PlayerSprite, standTex, crouchTex, runTex, whipTex, gunTex, shooting, generadeTex, generade,generadeFrame, frame, animationClock,
 						animationFrameDuration, moving, facingRight, attacking, attackFrame, crouching, player_x, player_y, PlayerWidth);
 
 		float levelTime = levelClock.getElapsedTime().asSeconds();
@@ -1171,7 +1294,7 @@ int main()
 		// Draw the game inside the upper viewport.
 		window.clear();
 		window.setView(gameView);
-		display_level(window, lvl, bgSprite, blockSprite, crackedBlockSprite, ladderSprite, height, width, cell_size, crackedOffset);
+		display_level(window, lvl, bgSprite, blockSprite, crackedBlockSprite, ladderSprite, girder1Sprite, height, width, cell_size, crackedOffset);
 
 		for (int i = 0; i < FCount; i++)
 		{
@@ -1183,11 +1306,19 @@ int main()
 		}
 		window.draw(PlayerSprite);
         for(int i=0; i<4; i++)
-	                if(currentScreen==Crawler_screen[i]){
-		                  window.draw(CrawlerSprite[i]);}
-	    for(int i=0; i<5; i++)
-		        if(currentScreen==BlueJumping_screen[i])
-		                  window.draw(BlueJumpingSprite[i]);
+	                  if(currentScreen==Crawler_screen[i] && Crawler_alive[i]){
+		                    window.draw(CrawlerSprite[i]);}
+	      for(int i=0; i<5; i++)
+		          if(currentScreen==BlueJumping_screen[i] && BlueJumping_alive[i])
+		                    window.draw(BlueJumpingSprite[i]);
+		  if(bullet_active){
+		                    Bullet.setPosition(bullet_x, bullet_y);
+                                    window.draw(Bullet);
+                  }
+                  if(generade_active){
+                                    Generade.setPosition(generade_x, generade_y);
+                                    window.draw(Generade);
+                  }
 		
 						// ===== FOOTER UPDATE =====
 		int timeLeft = getTimeLeft(gameClock, totalLevelTime);
