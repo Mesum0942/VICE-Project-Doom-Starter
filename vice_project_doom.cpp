@@ -24,8 +24,7 @@ string pad_number(int value, int digits)
 
 // hud_black.png ek sprite sheet hai (8x8 ke tiles). Yeh function batata hai
 // ke koi character sheet mein kahan hai (srcX, srcY = pixels mein)
-void findGlyph(char c, int &srcX, int &srcY)
-{
+void findGlyph(char c, int &srcX, int &srcY){
 	if (c >= '0' && c <= '9')       // digits: 1st row of numbers
 	{
 		srcX = (c - '0') * 8;
@@ -303,78 +302,57 @@ void setLevel0Scr6(char **lvl, const int height, const int width){
 //==============================================================================================
 // Setting BackGround and Boxes of level 1
 //==============================================================================================
-void setLevel1Scr0(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j <= 12; j++)
-		lvl[10][j] = '#';
-	for (int j = 12; j < width; j++)
-		lvl[9][j] = '#';
+void setLevel1Scr0(char **lvl, const int height, const int width){
+	for (int j = 0; j < width; j++)
+		lvl[12][j] = 'G';
 }
-void setLevel1Scr1(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j <= 4; j++)
-		lvl[9][j] = '#';
+void setLevel1Scr1(char **lvl, const int height, const int width){
+	for (int j = 1; j <= 15; j++)
+		lvl[12][j] = 'G';
 
-	for (int j = 7; j <= 10; j++)
-		lvl[11][j] = '#';
+	for (int j = 7; j <= 15; j++)
+		lvl[8][j] = 'T';
+	
+}
+void setLevel1Scr2(char **lvl, const int height, const int width){
+	for (int j = 2; j <= 8; j++)
+		lvl[9][j] = 'G';
 	for (int j = 11; j < width; j++)
-		lvl[10][j] = '#';
+		lvl[10][j] = 'G';
+	for(int j = 11; j <= 15; j++)
+		lvl[7][j] = 'T';
 }
-void setLevel1Scr2(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j <= 2; j++)
-		lvl[10][j] = '#';
-	for (int j = 4; j < width; j++)
-		lvl[9][j] = '#';
+void setLevel1Scr3(char **lvl, const int height, const int width){
+	lvl[11][0] = 'G';
+	lvl[11][1] = 'G';
+	for (int j = 7; j <= 12; j++)
+		lvl[12][j] = 'G';
+	for (int j = 7; j <= 12; j++)
+		lvl[6][j] = 'T';
+	lvl[10][15] = 'G';
+	lvl[10][16] = 'G';
+
+	lvl[5][17] = 'G';
 }
-void setLevel1Scr3(char **lvl, const int height, const int width)
-{
-	lvl[9][0] = '#';
-	lvl[9][1] = '#';
-	for (int j = 4; j <= 8; j++)
-		lvl[10][j] = '#';
-	for (int j = 7; j <= 10; j++)
-		lvl[9][j] = '#';
+void setLevel1Scr4(char **lvl, const int height, const int width){
+	for (int j = 0; j <= 7 ; j++)
+		lvl[5][j] = 'G';
+	for (int j = 11; j < width; j++)
+		lvl[12][j] = 'G';
+	for (int j = 4; j <= 9; j++)
+		lvl[9][j] = 'G';	
 	for (int j = 14; j < width; j++)
-		lvl[11][j] = '#';
+		lvl[7][j] = 'T';
 }
-void setLevel1Scr4(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j < 3; j++)
-		lvl[11][j] = '#';
-	for (int j = 3; j <= 7; j++)
-		lvl[9][j] = '#';
-	lvl[10][8] = '#';
-	lvl[9][9] = '#';
-
-	for (int j = 11; j <= 13; j++)
-		lvl[10][j] = '#';
-}
-void setLevel1Scr5(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#';
-
-	for (int j = 7; j < 12; j++)
-		lvl[11][j] = '#';
-	for (int j = 13; j < width; j++)
-		lvl[10][j] = '#';
-
-	for (int i = 10; i < 12; i++)
-		lvl[i][10] = 'L';
-}
-void setLevel1Scr6(char **lvl, const int height, const int width)
-{
-	for (int j = 0; j < 6; j++)
-		lvl[6][j] = '#';
-
-	for (int j = 7; j < 12; j++)
-		lvl[11][j] = '#';
-	for (int j = 13; j < width; j++)
-		lvl[10][j] = '#';
-
-	for (int i = 10; i < 12; i++)
-		lvl[i][10] = 'L';
+void setLevel1Scr5(char **lvl, const int height, const int width){
+	for (int j = 0; j < 4; j++)
+		lvl[12][j] = 'G';
+	for (int j = 3; j <= 14; j++)
+		lvl[6][j] = 'G';
+	for (int j = 7; j <= 16; j++)
+		lvl[13][j] = 'G';
+	for(int j = 10; j < height; j++)
+		lvl[j][6] = 'L';
 }
 //==============================================================================================
 
@@ -421,7 +399,7 @@ void clearLevel(char **lvl, const int height, const int width)
 		for (int j = 0; j < width; j++)
 			lvl[i][j] = ' ';
 }
-void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite, Sprite &crackedBlockSprite, Sprite &ladderSprite,
+void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &blockSprite, Sprite &crackedBlockSprite, Sprite &ladderSprite, Sprite &girnder1Sprite,
 				   const int height, const int width, const int cell_size, float crackedOffset[][18]){
 	window.draw(bgSprite);
 	for (int i = 0; i < height; i++)
@@ -441,11 +419,16 @@ void display_level(RenderWindow &window, char **lvl, Sprite &bgSprite, Sprite &b
 			case 'L':
                 ladderSprite.setPosition(j * cell_size, i * cell_size);
                 window.draw(ladderSprite);
-                break;	
-			}
+                break;
+			case 'G':
+                girnder1Sprite.setPosition(j * cell_size, i * cell_size);
+                window.draw(girnder1Sprite);
+                break;
+			
 		}
 	}
 }
+				   }
 void loadScreen(int level, int currentScreen, char **lvl, const int height, const int width){
 	clearLevel(lvl, height, width); // reset everything to ' '
 
@@ -494,9 +477,6 @@ void loadScreen(int level, int currentScreen, char **lvl, const int height, cons
 		case 5:
 			setLevel1Scr5(lvl, height, width);
 			break;
-		case 6:
-			setLevel1Scr6(lvl, height, width);
-			break;
 		}
 	}
 }
@@ -516,7 +496,7 @@ bool isSolid(char **lvl, int row, int col, const int height, const int width)
 {
 	if (row < 0 || row >= height || col < 0 || col >= width || lvl[row][col] == ' ')
 		return false;
-	return lvl[row][col] == '#' || lvl[row][col] == 'X' || lvl[row][col] == 'L';
+	return lvl[row][col] == '#' || lvl[row][col] == 'X' || lvl[row][col] == 'L' || lvl[row][col] == 'G' || lvl[row][col] == 'T';
 }
 
 void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, bool &crouchPressed,
@@ -808,15 +788,16 @@ int main()
 			// tileTex[L][S].loadFromFile("Data/tilesL" + to_string(L + 1) + "Scr" + to_string(S) + ".png");
 		}
 	}
-	Texture blockTex, crackedBlockTex, ladderTex;
-	Sprite bgSprite, blockSprite, crackedBlockSprite, ladderSprite;
+	Texture blockTex, crackedBlockTex, ladderTex, girder1Tex;
+	Sprite bgSprite, blockSprite, crackedBlockSprite, ladderSprite, girder1Sprite;
 	blockTex.loadFromFile("Data/girder.png");
 	blockSprite.setTexture(blockTex);
 	crackedBlockTex.loadFromFile("Data/girder_cracked.png");
 	crackedBlockSprite.setTexture(crackedBlockTex);
 	ladderTex.loadFromFile("Data/ladder.png");
 	ladderSprite.setTexture(ladderTex);
-
+	girder1Tex.loadFromFile("Data/girder1.png");
+	girder1Sprite.setTexture(girder1Tex);
 	// music
 	Music lvlMusic;
 	// lvlMusic.openFromFile("Data/mus.ogg");
@@ -1313,7 +1294,7 @@ int main()
 		// Draw the game inside the upper viewport.
 		window.clear();
 		window.setView(gameView);
-		display_level(window, lvl, bgSprite, blockSprite, crackedBlockSprite, ladderSprite, height, width, cell_size, crackedOffset);
+		display_level(window, lvl, bgSprite, blockSprite, crackedBlockSprite, ladderSprite, girder1Sprite, height, width, cell_size, crackedOffset);
 
 		for (int i = 0; i < FCount; i++)
 		{
