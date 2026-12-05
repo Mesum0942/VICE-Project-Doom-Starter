@@ -674,11 +674,15 @@ void updateAttack(bool &attacking, int &attackFrame, Clock &attackClock, const f
 	}
 }
 // ANIMATION
-void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[], Texture runTex[], Texture whipTex[], Texture &gunTex, bool shooting, Texture generadeTex, bool generade, int generadeFrame, int &frame, Clock &animationClock, const float frameDuration, bool moving, bool facingRight, bool attacking, int attackFrame, bool &crouching, float player_x, float player_y, int playerWidth){
+void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[], Texture runTex[], Texture whipTex[], Texture &gunTex, bool shooting, Texture generadeTex[], bool generade, int generadeFrame, int &frame, Clock &animationClock, const float frameDuration, bool moving, bool facingRight, bool attacking, int attackFrame, bool &crouching, float player_x, float player_y, int playerWidth){
 	if (attacking)
 		sprite.setTexture(whipTex[attackFrame], true);
 	else if (crouching)
 		sprite.setTexture(crouchTex[frame]);
+	else if(shooting)
+                  sprite.setTexture(gunTex, true);
+        else if(generade)
+                  sprite.setTexture(generadeTex[generadeFrame], true);
 	else if (moving)
 	{
 		if (animationClock.getElapsedTime().asSeconds() >= frameDuration)
@@ -900,6 +904,7 @@ int main()
 	  float bullet_y=0;
 	  float bullet_speed=700;
 	  bool bullet_active=false;
+	  bool bullet_right=true;
 	  
 	  Texture generadeTex[4];
 	  for(int i=0; i<4; i++)
@@ -946,6 +951,7 @@ int main()
 	int Crawler_screen[4]={0,1,2,3};
 	int Crawler_width[4];
 	int Crawler_Route[2]={0,1};
+	bool Crawler_alive[4]={true, true, true, true};
 	
 	CrawlerTexture.loadFromFile("Data/crawler.png");
 	for(int i=0; i<4; i++){
@@ -970,8 +976,9 @@ int main()
 	bool BlueJumping_onGround[5]={false,false,false,false,false};
 	int BlueJumping_width[5];
 	int BlueJumping_Route[2]={0,1};
+	bool BlueJumping_alive[5]={true, true, true, true, true};
 
-    BlueJumpingTexture.loadFromFile("Data/blue_jumper.png");\
+    BlueJumpingTexture.loadFromFile("Data/blue_jumper.png");
     for(int i=0; i<5; i++){
     	BlueJumpingSprite[i].setTexture(BlueJumpingTexture);
         BlueJumpingSprite[i].setScale(1.0,1.0);
@@ -1127,11 +1134,12 @@ int main()
 			  shooting=true;
 			  shootClock.restart();
 			  bullet_active=true;
-			  bullet_y=player_y+30;
+			  bullet_y=player_y+10;
+			  bullet_right=facingRight;
 			  if(facingRight)
 			            bullet_x=player_x+PlayerWidth;
 			  else
-			            player_x-=20;
+			            bullet_x=player_x-20;
 			  ammoMagnum--;
 		  }
 		  
@@ -1139,17 +1147,42 @@ int main()
                           shooting = false;
                           
                   if(bullet_active==true){
-                          bullet_x+=bullet_speed*deltaTime;
+                          if(bullet_right)
+                                          bullet_x+=bullet_speed*deltaTime;
+                          else
+                                          bullet_x-=bullet_speed*deltaTime;
                           if (bullet_x<-100 || bullet_x>screen_x+100)
                                     bullet_active=false;
+                          Bullet.setPosition(bullet_x, bullet_y);
+                          for(int i=0; i<4; i++){
+                                    if(Crawler_alive[i]==false || currentScreen!=Crawler_screen[i])
+                                                continue;
+                                    if(Bullet.getGlobalBounds().intersects(CrawlerSprite[i].getGlobalBounds())){
+                                                Crawler_alive[i]=false;
+                                                bullet_active=false;
+                                                score+=100;
+                                                break;
+                                    }
+                          }
+                          for(int i=0; i<5; i++){
+                                    if(BlueJumping_alive[i]==false || currentScreen!=BlueJumping_screen[i])
+                                                continue;
+                                    if(Bullet.getGlobalBounds().intersects(BlueJumpingSprite[i].getGlobalBounds())){
+                                                BlueJumping_alive[i]=false;
+                                                bullet_active=false;
+                                                score+=100;
+                                                break;
+                                    }
+                          }
                   }
                    if(ammoMagnum<=0){
                           bullet_active=false;
                           ammoMagnum=0;
                   }
                   
-                  if(attackPressed==true && currentWeapon==2){
+                  if(attackPressed==true && currentWeapon==2 && generade_active==false && generade==false && grenades>0){
                           generade=true;
+                          generade_thrown=false;
                           shootClock.restart();
                   }
                   if(generade==true && shootClock.getElapsedTime().asSeconds()>=generadeDuration)
@@ -1157,6 +1190,7 @@ int main()
                   int generadeFrame = (int)(shootClock.getElapsedTime().asSeconds() / (generadeDuration / 4.f));
                   if (generadeFrame > 3)
                           generadeFrame = 3;
+                          
                   if(generade==true && generade_thrown==false && generadeFrame>=3){
                           generade_thrown=true;
                           generade_active=true;
@@ -1291,12 +1325,12 @@ int main()
 		}
 		window.draw(PlayerSprite);
         for(int i=0; i<4; i++)
-	                if(currentScreen==Crawler_screen[i]){
-		                  window.draw(CrawlerSprite[i]);}
-	    for(int i=0; i<5; i++)
-		        if(currentScreen==BlueJumping_screen[i])
-		                  window.draw(BlueJumpingSprite[i]);
-		if(bullet_active){
+	                  if(currentScreen==Crawler_screen[i] && Crawler_alive[i]){
+		                    window.draw(CrawlerSprite[i]);}
+	      for(int i=0; i<5; i++)
+		          if(currentScreen==BlueJumping_screen[i] && BlueJumping_alive[i])
+		                    window.draw(BlueJumpingSprite[i]);
+		  if(bullet_active){
 		                    Bullet.setPosition(bullet_x, bullet_y);
                                     window.draw(Bullet);
                   }
