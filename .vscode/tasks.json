@@ -1,0 +1,34 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build doom",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "-std=c++17",
+                "${file}",
+                "-o",
+                "${fileDirname}/doom",
+                "-I/home/hasnainhaider/sfml-2.6.1/include",
+                "-L/home/hasnainhaider/sfml-2.6.1/lib",
+                "-Wl,-rpath,/home/hasnainhaider/sfml-2.6.1/lib",
+                "-lsfml-graphics",
+                "-lsfml-window",
+                "-lsfml-system",
+                "-lsfml-audio"
+            ],
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "run doom",
+            "type": "shell",
+            "command": "./doom",
+            "options": { "cwd": "${fileDirname}" },
+            "dependsOn": "build doom",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        }
+    ]
+}

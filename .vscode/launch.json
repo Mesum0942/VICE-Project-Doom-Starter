@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run doom",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${fileDirname}/doom",
+            "cwd": "${fileDirname}",
+            "MIMode": "gdb",
+            "preLaunchTask": "build doom",
+            "setupCommands": [
+                { "text": "-enable-pretty-printing", "ignoreFailures": true }
+            ]
+        }
+    ]
+}

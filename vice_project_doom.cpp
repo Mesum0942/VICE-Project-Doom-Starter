@@ -796,7 +796,7 @@ int main()
 	crackedBlockSprite.setTexture(crackedBlockTex);
 	ladderTex.loadFromFile("Data/ladder.png");
 	ladderSprite.setTexture(ladderTex);
-	girder1Tex.loadFromFile("Data/girder1.png");
+	girder1Tex.loadFromFile("Data/grider1.png");
 	girder1Sprite.setTexture(girder1Tex);
 	// music
 	Music lvlMusic;
@@ -877,7 +877,7 @@ int main()
 	  const float shootDuration=0.25f;
 	  
 	  Texture bulletTex;
-	  bulletTex.loadFromFile("Data/bullet.png");
+	  bulletTex.loadFromFile("Data/bullet.jpeg");
 	  Sprite Bullet;
 	  Bullet.setTexture(bulletTex);
 	  Bullet.setScale(2.5f,2.5f);
