@@ -12,7 +12,6 @@ using namespace std;
 int screen_x = 1136;
 int screen_y = 896;
 
-// ===== HUD START =====
 // Number ko fixed digits mein badalta hai (maslan 5 ko "05" bana deta hai)
 string pad_number(int value, int digits)
 {
@@ -134,7 +133,6 @@ void draw_hud(RenderWindow &window, Texture &hudTex,
 	float line2 = top + 13.f * s;
 	float line3 = top + 21.f * s;
 
-	// ========== LINE 1 ==========
 	drawHudText(window, hudTex, "SCORE", 9.f * s, line1, s);
 
 	drawTile(window, hudTex, 24, 16, 8, 8, 64.f * s, line1, s);       // gun icon
@@ -172,7 +170,8 @@ void draw_hud(RenderWindow &window, Texture &hudTex,
 // Ek life kam karo aur health dobara poori kar do
 void loseLife(int &health, int &lives, const int maxHealth)
 {
-	lives--;
+	if (lives > 0)
+		lives--;
 	health = maxHealth;
 }
 
@@ -199,15 +198,6 @@ int getTimeLeft(Clock &timeClock, const int totalTime)
 	return timeLeft;
 }
 
-// Saari lives khatam ho jayen to game dobara shuru (stats reset)
-void resetStats(int &score, int &health, int &lives, const int maxHealth,
-				const int startLives, Clock &timeClock)
-{
-	score = 0;
-	health = maxHealth;
-	lives = startLives;
-	timeClock.restart();
-}
 // ===== HUD END =====
 
 // ===== COLLISION / ENEMY HIT START =====
@@ -308,10 +298,10 @@ void setLevel1Scr0(char **lvl, const int height, const int width){
 }
 void setLevel1Scr1(char **lvl, const int height, const int width){
 	for (int j = 1; j <= 15; j++)
-		lvl[12][j] = 'G';                    // White girder
+		lvl[12][j] = 'G';
 
 	for (int j = 7; j <= 15; j++)
-		lvl[8][j] = 'T';                     // Tank
+		lvl[8][j] = 'T';
 	
 }
 void setLevel1Scr2(char **lvl, const int height, const int width){
@@ -624,8 +614,6 @@ void player_gravity(char **lvl, float &velocityY, bool &onGround, const float gr
 	if (velocityY > terminal_Velocity)
 		velocityY = terminal_Velocity;
 
-	if (newY > screen_y)
-		player_y = 0;
 }
 void startAttack(bool attackPressed, bool &attacking, int &attackFrame, Clock &attackClock, int currentWeapon)
 {
@@ -766,6 +754,10 @@ int main()
 
 	srand(time(0));
 
+	while (window.isOpen())
+	{
+	bool restartRequested = false;
+
 	// level specifics
 	const int cell_size = 64;
 	const int height = 14;
@@ -796,7 +788,7 @@ int main()
 	crackedBlockSprite.setTexture(crackedBlockTex);
 	ladderTex.loadFromFile("Data/ladder.png");
 	ladderSprite.setTexture(ladderTex);
-	girder1Tex.loadFromFile("Data/grider1.png");
+	girder1Tex.loadFromFile("Data/girder1.png");
 	girder1Sprite.setTexture(girder1Tex);
 	// music
 	Music lvlMusic;
@@ -877,7 +869,7 @@ int main()
 	  const float shootDuration=0.25f;
 	  
 	  Texture bulletTex;
-	  bulletTex.loadFromFile("Data/bullet.jpeg");
+	  bulletTex.loadFromFile("Data/bullet.png");
 	  Sprite Bullet;
 	  Bullet.setTexture(bulletTex);
 	  Bullet.setScale(2.5f,2.5f);
@@ -1017,7 +1009,7 @@ int main()
 	goToScreen(currentLevel, currentScreen, lvl, height, width, bgSprite, bgTex);
 
 	// main loop
-	while (window.isOpen())
+	while (window.isOpen() && lives > 0)
 	{
 		float deltaTime = movementClock.restart().asSeconds();
 		if (deltaTime > 0.05f)
@@ -1264,6 +1256,14 @@ int main()
 
 		player_gravity(lvl, velocityY, onGround, gravity, terminal_Velocity, player_x, player_y,
 					   cell_size, PlayerHeight, PlayerWidth, height, width, crackedOffset);
+		if (player_y > screen_y)
+		{
+			loseLife(health, lives, maxHealth);
+			player_x = 0;
+			player_y = 0;
+			velocityY = 0;
+			onGround = false;
+		}
 
 		updateCrackedGirders( lvl, crackedOffset, crackedFalling, player_x, player_y, PlayerWidth, PlayerHeight, cell_size);			   
 
@@ -1347,12 +1347,6 @@ int main()
 			gameClock.restart();
 		}
 
-		// saari lives khatam to stats dobara shuru
-		if (lives < 0)
-		{
-			resetStats(score, health, lives, maxHealth, startLives, gameClock);
-		}
-
 		// Draw the footer in its own bottom viewport, above all game objects.
 		window.setView(hudView);
 		draw_hud(window, hudTex, screen_x, screen_y, hudHeight, score, timeLeft, lives, health, maxHealth, enemyHealth, maxEnemyHealth, level, stage, currentWeapon, ammoMagnum, grenades, ringCount);
@@ -1361,11 +1355,51 @@ int main()
 		window.display();
 	}
 
+	if (lives == 0 && window.isOpen())
+	{
+		const float textScale = (float)screen_x / 256.f;
+		const string gameOverText = "GAME OVER";
+		const string restartPrompt = "PRESS ENTER TO RESTART";
+		const float titleWidth = static_cast<float>(gameOverText.size()) * 8.f * textScale;
+		const float promptWidth = static_cast<float>(restartPrompt.size()) * 8.f * textScale;
+
+		while (window.isOpen() && !restartRequested)
+		{
+			Event event;
+			while (window.pollEvent(event))
+			{
+				if (event.type == Event::Closed ||
+					(event.type == Event::KeyPressed && event.key.code == Keyboard::Escape))
+					window.close();
+				else if (event.type == Event::KeyPressed && event.key.code == Keyboard::Enter)
+				{
+					restartRequested = true;
+					break;
+				}
+			}
+
+			if (restartRequested || !window.isOpen())
+				break;
+
+			window.clear(Color::Black);
+			window.setView(gameView);
+			drawHudText(window, hudTex, gameOverText,
+						(screen_x - titleWidth) / 2.f, screen_y / 2.f - 8.f * textScale, textScale);
+			drawHudText(window, hudTex, restartPrompt,
+						(screen_x - promptWidth) / 2.f, screen_y / 2.f + 8.f * textScale, textScale);
+			window.display();
+		}
+	}
+
 	// cleanup
 	// lvlMusic.stop();
 	for (int i = 0; i < height; i++)
 		delete[] lvl[i];
 	delete[] lvl;
+
+	if (!restartRequested)
+		break;
+	}
 
 	return 0;
 }
