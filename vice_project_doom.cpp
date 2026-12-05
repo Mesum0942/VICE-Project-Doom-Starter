@@ -547,6 +547,9 @@ void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, 
 				currentWeapon = 2;          // Grenades
 			if (ev.key.code == Keyboard::RShift)
 				currentWeapon = (currentWeapon + 1) % 3;
+			if(ev.key.code==Keyboard::F){
+		                     attackPressed=true;
+			  }
 			// TEST KEY: H dabao to player ko damage lagta hai (enemy add hone par hata dena)
 			if (ev.key.code == Keyboard::H)
 				hurtPressed = true;
@@ -671,10 +674,7 @@ void updateAttack(bool &attacking, int &attackFrame, Clock &attackClock, const f
 	}
 }
 // ANIMATION
-void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[], Texture runTex[], Texture whipTex[], int &frame,
-					 Clock &animationClock, const float frameDuration,
-					 bool moving, bool facingRight, bool attacking, int attackFrame, bool &crouching, float player_x, float player_y, int playerWidth)
-{
+void updateAnimation(Sprite &sprite, Texture &standTex, Texture crouchTex[], Texture runTex[], Texture whipTex[], Texture &gunTex, bool shooting, Texture generadeTex, bool generade, int generadeFrame, int &frame, Clock &animationClock, const float frameDuration, bool moving, bool facingRight, bool attacking, int attackFrame, bool &crouching, float player_x, float player_y, int playerWidth){
 	if (attacking)
 		sprite.setTexture(whipTex[attackFrame], true);
 	else if (crouching)
@@ -885,6 +885,27 @@ int main()
 	Texture whipTex[4];
 	for (int i = 0; i < 4; i++)
 		whipTex[i].loadFromFile("Quinn_Hart_sprites/facing_right/row03_0" + to_string(i + 1) + "_right.png");
+	Texture gunTex;
+	  gunTex.loadFromFile("Data/playerGunRight.png");
+	  bool shooting=false;
+	  Clock shootClock;
+	  const float shootDuration=0.25f;
+	  
+	  Texture bulletTex;
+	  bulletTex.loadFromFile("Data/bullet.png");
+	  Sprite Bullet;
+	  Bullet.setTexture(bulletTex);
+	  Bullet.setScale(2.5f,2.5f);
+	  float bullet_x=0;
+	  float bullet_y=0;
+	  float bullet_speed=700;
+	  bool bullet_active=false;
+	  
+	  Texture generadeTex[4];
+	  for(int i=0; i<4; i++)
+	          generadeTex[i].loadFromFile("Data/playerGenerade"+to_string(i+1)+".png");
+	  bool generade=false;
+	  const float generadeDuration=0.75;
 
 	Texture crouchTex[5];
 	for (int i = 0; i < 5; i++)
@@ -1082,7 +1103,41 @@ int main()
 
 		handleEvents(window, jumpPressed, attackPressed, crouchPressed, currentWeapon, hurtPressed);
 		handleMovement(player_x, horizontalSpeed, deltaTime, moving, facingRight, PlayerWidth);
-
+		
+		if(attackPressed==true && currentWeapon==1){
+			  shooting=true;
+			  shootClock.restart();
+			  bullet_active=true;
+			  bullet_y=player_y+30;
+			  if(facingRight)
+			            bullet_x=player_x+PlayerWidth;
+			  else
+			            player_x-=20;
+			  ammoMagnum--;
+		  }
+		  
+		  if(shooting==true && shootClock.getElapsedTime().asSeconds()>=shootDuration)
+                          shooting = false;
+                          
+                  if(bullet_active==true){
+                          bullet_x+=bullet_speed*deltaTime;
+                          if (bullet_x<-100 || bullet_x>screen_x+100)
+                                    bullet_active=false;
+                  }
+                   if(ammoMagnum<=0){
+                          bullet_active=false;
+                          ammoMagnum=0;
+                  }
+                  
+                  if(attackPressed==true && currentWeapon==2){
+                          generade=true;
+                          shootClock.restart();
+                  }
+                  if(generade==true && shootClock.getElapsedTime().asSeconds()>=generadeDuration)
+                          generade=false;
+                  int generadeFrame = (int)(shootClock.getElapsedTime().asSeconds() / (generadeDuration / 4.f));
+                  if (generadeFrame > 3)
+                          generadeFrame = 3;
 		if (attacking && onGround)
 			moving = false;
 
@@ -1155,7 +1210,7 @@ int main()
                               BlueJumping_onGround[i]=false;
                       }
 	        }	   
-		updateAnimation(PlayerSprite, standTex, crouchTex, runTex, whipTex, frame, animationClock,
+		updateAnimation(PlayerSprite, standTex, crouchTex, runTex, whipTex, gunTex, shooting, generadeTex, generade,generadeFrame, frame, animationClock,
 						animationFrameDuration, moving, facingRight, attacking, attackFrame, crouching, player_x, player_y, PlayerWidth);
 
 		float levelTime = levelClock.getElapsedTime().asSeconds();
@@ -1188,6 +1243,10 @@ int main()
 	    for(int i=0; i<5; i++)
 		        if(currentScreen==BlueJumping_screen[i])
 		                  window.draw(BlueJumpingSprite[i]);
+		if(bullet_active){
+		                    Bullet.setPosition(bullet_x, bullet_y);
+                                    window.draw(Bullet);
+                  }
 		
 						// ===== FOOTER UPDATE =====
 		int timeLeft = getTimeLeft(gameClock, totalLevelTime);
