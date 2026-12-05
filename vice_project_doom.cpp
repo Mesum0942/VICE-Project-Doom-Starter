@@ -906,6 +906,25 @@ int main()
 	          generadeTex[i].loadFromFile("Data/playerGenerade"+to_string(i+1)+".png");
 	  bool generade=false;
 	  const float generadeDuration=0.75;
+	  
+	  Texture GeneradeTex[8];
+	  for(int i=0; i<8; i++)
+	            GeneradeTex[i].loadFromFile("Data/generade"+to_string(i+1)+".png");
+	  Sprite Generade;
+	  Generade.setTexture(GeneradeTex[0]);
+	  Generade.setScale(4.f,4.f);
+	  float generade_x=0;
+	  float generade_y=0;
+	  float generade_vx=0;
+	  float generade_vy=0;
+	  bool generade_active=false;
+	  bool generade_thrown=true;
+	  bool generade_right=true;
+	  int generade_spinframe=0;
+	  Clock generadeSpinClock;
+	  float generade_gravity=1400;
+	  float generade_throwx=450;
+	  float generade_throwy=-700;
 
 	Texture crouchTex[5];
 	for (int i = 0; i < 5; i++)
@@ -1138,6 +1157,40 @@ int main()
                   int generadeFrame = (int)(shootClock.getElapsedTime().asSeconds() / (generadeDuration / 4.f));
                   if (generadeFrame > 3)
                           generadeFrame = 3;
+                  if(generade==true && generade_thrown==false && generadeFrame>=3){
+                          generade_thrown=true;
+                          generade_active=true;
+                          generade_right=facingRight;
+                          if(facingRight){
+                                    generade_x=player_x+PlayerWidth;
+                                    generade_vx=generade_throwx;
+                          }
+                          else{
+                                    generade_x=player_x-30;
+                                    generade_vx=-generade_throwx;
+                          }
+                          generade_y=player_y+10;
+                          generade_vy=generade_throwy;
+                          grenades--;
+                  }
+                  if(generade_active==true){
+                          generade_vy+=generade_gravity*deltaTime;
+                          generade_x+=generade_vx*deltaTime;
+                          generade_y+=generade_vy*deltaTime;
+                          if (generadeSpinClock.getElapsedTime().asSeconds()>=0.05f){
+                                      generade_spinframe=(generade_spinframe+1)%8;
+                                      Generade.setTexture(GeneradeTex[generade_spinframe], true);
+                                      generadeSpinClock.restart();
+                          }
+                          if(generade_x<-100 || generade_x>screen_x+100 || generade_y>screen_y+100)
+                                      generade_active=false;
+                  }
+                  if(grenades<0){
+                          grenades=0;
+                          generade_active=false;
+                          generade_thrown=false;
+                          generade=false;
+                  }
 		if (attacking && onGround)
 			moving = false;
 
@@ -1246,6 +1299,10 @@ int main()
 		if(bullet_active){
 		                    Bullet.setPosition(bullet_x, bullet_y);
                                     window.draw(Bullet);
+                  }
+                  if(generade_active){
+                                    Generade.setPosition(generade_x, generade_y);
+                                    window.draw(Generade);
                   }
 		
 						// ===== FOOTER UPDATE =====
