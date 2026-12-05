@@ -308,10 +308,10 @@ void setLevel1Scr0(char **lvl, const int height, const int width){
 }
 void setLevel1Scr1(char **lvl, const int height, const int width){
 	for (int j = 1; j <= 15; j++)
-		lvl[12][j] = 'G';
+		lvl[12][j] = 'G';                    // White girder
 
 	for (int j = 7; j <= 15; j++)
-		lvl[8][j] = 'T';
+		lvl[8][j] = 'T';                     // Tank
 	
 }
 void setLevel1Scr2(char **lvl, const int height, const int width){
