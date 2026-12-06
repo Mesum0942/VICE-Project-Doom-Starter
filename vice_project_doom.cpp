@@ -635,8 +635,7 @@ bool isSolid(char **lvl, int row, int col, const int height, const int width)
 	return lvl[row][col] == '#' || lvl[row][col] == 'X' || lvl[row][col] == 'L' || lvl[row][col] == 'G' || lvl[row][col] == 'T';
 }
 
-void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, bool &crouchPressed,
-				  int &currentWeapon, bool &hurtPressed)
+void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, bool &crouchPressed, int &currentWeapon, bool &hurtPressed, int &ammoMagnum, int &grenades)
 {
 	Event ev;
 	while (window.pollEvent(ev))
@@ -668,6 +667,10 @@ void handleEvents(RenderWindow &window, bool &jumpPressed, bool &attackPressed, 
 			// TEST KEY: H dabao to player ko damage lagta hai (enemy add hone par hata dena)
 			if (ev.key.code == Keyboard::H)
 				hurtPressed = true;
+			if(ev.key.code==Keyboard::B)
+		                      ammoMagnum++;
+		        if(ev.key.code==Keyboard::G)
+		                      grenades++;
 		}
 	}
 }
@@ -1006,48 +1009,48 @@ int main()
 
 	Texture whipTex[4];
 	for (int i = 0; i < 4; i++)
-		whipTex[i].loadFromFile("Quinn_Hart_sprites/facing_right/row03_0" + to_string(i + 1) + "_right.png");
+		whipTex[i].loadFromFile("Data/playerWhipRight" + to_string(i + 1) + ".png");
 	Texture gunTex;
-	gunTex.loadFromFile("Data/playerGunRight.png");
-	bool shooting=false;
-	Clock shootClock;
-	const float shootDuration=0.25f;
-
-	Texture bulletTex;
-	bulletTex.loadFromFile("Data/bullet.jpeg");
-	Sprite Bullet;
-	Bullet.setTexture(bulletTex);
-	Bullet.setScale(2.5f,2.5f);
-	float bullet_x=0;
-	float bullet_y=0;
-	float bullet_speed=700;
-	bool bullet_active=false;
-	bool bullet_right=true;
-
-	Texture generadeTex[4];
-	for(int i=0; i<4; i++)
-		generadeTex[i].loadFromFile("Data/playerGenerade"+to_string(i+1)+".png");
-	bool generade=false;
-	const float generadeDuration=0.75;
-
-	Texture GeneradeTex[8];
-	for(int i=0; i<8; i++)
-		GeneradeTex[i].loadFromFile("Data/generade"+to_string(i+1)+".png");
-	Sprite Generade;
-	Generade.setTexture(GeneradeTex[0]);
-	Generade.setScale(4.f,4.f);
-	float generade_x=0;
-	float generade_y=0;
-	float generade_vx=0;
-	float generade_vy=0;
-	bool generade_active=false;
-	bool generade_thrown=true;
-	bool generade_right=true;
-	int generade_spinframe=0;
-	Clock generadeSpinClock;
-	float generade_gravity=1400;
-	float generade_throwx=450;
-	float generade_throwy=-700;
+	  gunTex.loadFromFile("Data/playerGunRight.png");
+	  bool shooting=false;
+	  Clock shootClock;
+	  const float shootDuration=0.25f;
+	  
+	  Texture bulletTex;
+	  bulletTex.loadFromFile("Data/bullet.png");
+	  Sprite Bullet;
+	  Bullet.setTexture(bulletTex);
+	  Bullet.setScale(2.5f,2.5f);
+	  float bullet_x=0;
+	  float bullet_y=0;
+	  float bullet_speed=700;
+	  bool bullet_active=false;
+	  bool bullet_right=true;
+	  
+	  Texture generadeTex[4];
+	  for(int i=0; i<4; i++)
+	          generadeTex[i].loadFromFile("Data/playerGenerade"+to_string(i+1)+".png");
+	  bool generade=false;
+	  const float generadeDuration=0.75;
+	  
+	  Texture GeneradeTex[8];
+	  for(int i=0; i<8; i++)
+	            GeneradeTex[i].loadFromFile("Data/generade"+to_string(i+1)+".png");
+	  Sprite Generade;
+	  Generade.setTexture(GeneradeTex[0]);
+	  Generade.setScale(4.f,4.f);
+	  float generade_x=0;
+	  float generade_y=0;
+	  float generade_vx=0;
+	  float generade_vy=0;
+	  bool generade_active=false;
+	  bool generade_thrown=true;
+	  bool generade_right=true;
+	  int generade_spinframe=0;
+	  Clock generadeSpinClock;
+	  float generade_gravity=1400;
+	  float generade_throwx=450;
+	  float generade_throwy=-700;
 
 	Texture crouchTex[5];
 	for (int i = 0; i < 5; i++)
@@ -1074,12 +1077,12 @@ int main()
 	bool Crawler_spawned[4]={false, false, false, false};
 	float Crawler_spawnTime[4];
 	
-	CrawlerTexture.loadFromFile("Data/crawler.png");
+	CrawlerTexture.loadFromFile("Data/spiked_crawler.png");
 	for(int i=0; i<4; i++){
-		CrawlerSprite[i].setTexture(CrawlerTexture);
-		CrawlerSprite[i].setScale(1.0,1.0);
-		CrawlerSprite[i].setPosition(Crawler_x[i], Crawler_y[i]);
-		Crawler_width[i]=CrawlerSprite[i].getGlobalBounds().width;
+	    CrawlerSprite[i].setTexture(CrawlerTexture);
+        CrawlerSprite[i].setScale(1.0,1.0);
+        CrawlerSprite[i].setPosition(Crawler_x[i], Crawler_y[i]);
+        Crawler_width[i]=CrawlerSprite[i].getGlobalBounds().width;
 	}
 
 	//Blue Jumping Data
@@ -1102,13 +1105,13 @@ int main()
 	bool BlueJumping_spawned[5]={false, false, false, false, false};
 	float BlueJumping_spawnTime[5];
 
-	BlueJumpingTexture.loadFromFile("Data/blue_jumper.png");
-	for(int i=0; i<5; i++){
-		BlueJumpingSprite[i].setTexture(BlueJumpingTexture);
-		BlueJumpingSprite[i].setScale(1.0,1.0);
-		BlueJumping_width[i]=BlueJumpingSprite[i].getGlobalBounds().width;
-		BlueJumpingSprite[i].setPosition(BlueJumping_x[i], BlueJumping_y[i]);  
-	}
+    BlueJumpingTexture.loadFromFile("Data/blue_jumper.png");
+    for(int i=0; i<5; i++){
+    	BlueJumpingSprite[i].setTexture(BlueJumpingTexture);
+        BlueJumpingSprite[i].setScale(1.0,1.0);
+	    BlueJumping_width[i]=BlueJumpingSprite[i].getGlobalBounds().width;
+	    BlueJumpingSprite[i].setPosition(BlueJumping_x[i], BlueJumping_y[i]);  
+    }
         
 	
 	// Cat data: tez raftaar predator. Player ki taraf sprint karti hai aur qareeb aane par leap karti hai.
@@ -1156,7 +1159,7 @@ int main()
 
 	// Flyer enemy data
 	Texture flyerTex;
-	flyerTex.loadFromFile("Data/flyer.png");
+	flyerTex.loadFromFile("Data/flying_insect_right.png");
 	Sprite flyerSprite;
 	flyerSprite.setTexture(flyerTex);
 	flyerSprite.setScale(0.25f, 0.25f);
@@ -1213,94 +1216,84 @@ int main()
 		float deltaTime = movementClock.restart().asSeconds();
 		if (deltaTime > 0.05f)
 			deltaTime = 0.05f;
+                
+                //Crawler Movement
+                for(int i=0; i<4; i++){
+                        Crawler_x[i]+=Crawler_speed[i];
+                        //Crawler Speed <0 means left and Speed>0 means right
+                        if(i<2){
+                                    if(Crawler_speed[i]>0){  
+                                              if(Crawler_screen[i]==Crawler_Route[i] && Crawler_x[i]>screen_x) {     
+                                                      Crawler_screen[i]++;
+                                                      Crawler_x[i]=-Crawler_width[i];
+                                              }
+                                              else if (Crawler_screen[i]==Crawler_Route[i]+1 && Crawler_x[i]>=Crawler_minx[i]) {
+                                                      Crawler_speed[i]=-3;
+                                                      CrawlerSprite[i].setScale(-1.0,1.0);
+                                              }
+                                    } 
+                                    else{
+                                              if(Crawler_screen[i]==Crawler_Route[i]+1 && Crawler_x[i]+Crawler_width[i]<0){
+                                                      Crawler_screen[i]--;
+                                                      Crawler_x[i]=screen_x;
+                                              }
+                                              else if (Crawler_screen[i]==Crawler_Route[i] && Crawler_x[i]<=Crawler_maxx[i]){
+                                                      Crawler_speed[i]=3;
+                                                      CrawlerSprite[i].setScale(1.0,1.0);
+                                              }
+                                    }
+                          }
+                          else{
+                                    if(Crawler_x[i]+Crawler_width[i]>=Crawler_minx[i]){
+                                              Crawler_speed[i]=-3;
+                                              //CrawlerTexture.loadFromFile("Data/spiked_crawler_left.png");
+                                              CrawlerSprite[i].setScale(-1.0,1.0);
+                                    }
+                                    else if(Crawler_x[i]<=Crawler_maxx[i]){
+                                            Crawler_speed[i]=3;
+                                            CrawlerSprite[i].setScale(1.0,1.0);
+                                            //CrawlerTexture.loadFromFile("Data/spiked_crawler.png");
+                                    }
+                          }
+                  }
 
-		// SPAWN: jin enemies ka time aa gaya unhein spawn karo
-		float levelTime = levelClock.getElapsedTime().asSeconds();
-		updateSpawns(Crawler_spawned,     Crawler_alive,     Crawler_spawnTime,     4, levelTime);
-		updateSpawns(BlueJumping_spawned, BlueJumping_alive, BlueJumping_spawnTime, 5, levelTime);
-		updateSpawns(Cat_spawned,         Cat_alive,         Cat_spawnTime,         CatCount, levelTime);
-
-		//Crawler Movement
-		for(int i=0; i<4; i++){
-			if(!Crawler_spawned[i])
-				continue;
-			Crawler_x[i]+=Crawler_speed[i];
-			//Crawler Speed <0 means left and Speed>0 means right
-			if(i<2){
-				if(Crawler_speed[i]>0){  
-					if(Crawler_screen[i]==Crawler_Route[i] && Crawler_x[i]>screen_x) {     
-						Crawler_screen[i]++;
-						Crawler_x[i]=-Crawler_width[i];
-					}
-					else if (Crawler_screen[i]==Crawler_Route[i]+1 && Crawler_x[i]>=Crawler_minx[i]) {
-						Crawler_speed[i]=-3;
-						CrawlerSprite[i].setScale(-1.0,1.0);
-					}
-				} 
-				else{
-					if(Crawler_screen[i]==Crawler_Route[i]+1 && Crawler_x[i]+Crawler_width[i]<0){
-						Crawler_screen[i]--;
-						Crawler_x[i]=screen_x;
-					}
-					else if (Crawler_screen[i]==Crawler_Route[i] && Crawler_x[i]<=Crawler_maxx[i]){
-						Crawler_speed[i]=3;
-						CrawlerSprite[i].setScale(1.0,1.0);
-					}
-				}
-			}
-			else{
-				if(Crawler_x[i]+Crawler_width[i]>=Crawler_minx[i]){
-					Crawler_speed[i]=-3;
-					//CrawlerTexture.loadFromFile("Data/spiked_crawler_left.png");
-					CrawlerSprite[i].setScale(-1.0,1.0);
-				}
-				else if(Crawler_x[i]<=Crawler_maxx[i]){
-					Crawler_speed[i]=3;
-					CrawlerSprite[i].setScale(1.0,1.0);
-					//CrawlerTexture.loadFromFile("Data/spiked_crawler.png");
-				}
-			}
-		}
-
-		//Blue Jumping Movement
-		float BlueJumpingFloorY[5]={500,500,500,500,500};
-		for(int i=0; i<5; i++){
-			if(!BlueJumping_spawned[i])
-				continue;
-			BlueJumping_x[i]+=BlueJumping_speed[i];
-			if(i<2){
-				if(BlueJumping_speed[i]>0){  
-					if(BlueJumping_screen[i]==BlueJumping_Route[i] && BlueJumping_x[i]>screen_x) {     
-						BlueJumping_screen[i]++;
-						BlueJumping_x[i]=-BlueJumping_width[i];
-					}
-					else if (BlueJumping_screen[i]==BlueJumping_Route[i]+1 && BlueJumping_x[i]>=BlueJumping_minx[i]) {
-						BlueJumping_speed[i]=-3;
-						BlueJumpingSprite[i].setScale(-1.0,1.0);
-					}
-				} 
-				else{
-					if(BlueJumping_screen[i]==BlueJumping_Route[i]+1 && BlueJumping_x[i]+BlueJumping_width[i]<0){
-						BlueJumping_screen[i]--;
-						BlueJumping_x[i]=screen_x;
-					}
-					else if (BlueJumping_screen[i]==BlueJumping_Route[i] && BlueJumping_x[i]<=BlueJumping_maxx[i]){
-						BlueJumping_speed[i]=3;
-						BlueJumpingSprite[i].setScale(1.0,1.0);
-					}
-				}
-			}
-			else{
-				if(BlueJumping_x[i]+BlueJumping_width[i]>=BlueJumping_maxx[i]){
-					BlueJumping_speed[i]=-3;
-					BlueJumpingSprite[i].setScale(-1.0,1.0);
-				}
-				else if(BlueJumping_x[i]<=BlueJumping_minx[i]){
-					BlueJumping_speed[i]=3;
-					BlueJumpingSprite[i].setScale(1.0,1.0);
-				}
-			}
-		}	
+			 //Blue Jumping Movement
+                float BlueJumpingFloorY[5]={500,500,500,500,500};
+                for(int i=0; i<5; i++){
+                          BlueJumping_x[i]+=BlueJumping_speed[i];
+                          if(i<2){
+                                    if(BlueJumping_speed[i]>0){  
+                                              if(BlueJumping_screen[i]==BlueJumping_Route[i] && BlueJumping_x[i]>screen_x) {     
+                                                      BlueJumping_screen[i]++;
+                                                      BlueJumping_x[i]=-BlueJumping_width[i];
+                                              }
+                                              else if (BlueJumping_screen[i]==BlueJumping_Route[i]+1 && BlueJumping_x[i]>=BlueJumping_minx[i]) {
+                                                      BlueJumping_speed[i]=-3;
+                                                      BlueJumpingSprite[i].setScale(-1.0,1.0);
+                                              }
+                                    } 
+                                    else{
+                                              if(BlueJumping_screen[i]==BlueJumping_Route[i]+1 && BlueJumping_x[i]+BlueJumping_width[i]<0){
+                                                      BlueJumping_screen[i]--;
+                                                      BlueJumping_x[i]=screen_x;
+                                              }
+                                              else if (BlueJumping_screen[i]==BlueJumping_Route[i] && BlueJumping_x[i]<=BlueJumping_maxx[i]){
+                                                      BlueJumping_speed[i]=3;
+                                                      BlueJumpingSprite[i].setScale(1.0,1.0);
+                                              }
+                                    }
+                          }
+                          else{
+                                    if(BlueJumping_x[i]+BlueJumping_width[i]>=BlueJumping_maxx[i]){
+                                              BlueJumping_speed[i]=-3;
+                                              BlueJumpingSprite[i].setScale(-1.0,1.0);
+                                    }
+                                    else if(BlueJumping_x[i]<=BlueJumping_minx[i]){
+                                            BlueJumping_speed[i]=3;
+                                            BlueJumpingSprite[i].setScale(1.0,1.0);
+                                    }
+                          }
+                }	
 
 		// input
 		bool jumpPressed = false;
@@ -1309,7 +1302,7 @@ int main()
 		bool crouching = false;
 		bool hurtPressed = false;
 
-		handleEvents(window, jumpPressed, attackPressed, crouchPressed, currentWeapon, hurtPressed);
+		handleEvents(window, jumpPressed, attackPressed, crouchPressed, currentWeapon, hurtPressed, ammoMagnum, grenades);
 		handleMovement(player_x, horizontalSpeed, deltaTime, moving, facingRight, PlayerWidth);
 		
 		if(attackPressed==true && currentWeapon==1){
@@ -1328,49 +1321,39 @@ int main()
 		if(shooting==true && shootClock.getElapsedTime().asSeconds()>=shootDuration)
 			shooting = false;
                           
-		if(bullet_active==true){
-			if(bullet_right)
-				bullet_x+=bullet_speed*deltaTime;
-			else
-				bullet_x-=bullet_speed*deltaTime;
-			if (bullet_x<-100 || bullet_x>screen_x+100)
-				bullet_active=false;
-			Bullet.setPosition(bullet_x, bullet_y);
-			for(int i=0; i<4; i++){
-				if(Crawler_alive[i]==false || currentScreen!=Crawler_screen[i])
-					continue;
-				if(Bullet.getGlobalBounds().intersects(CrawlerSprite[i].getGlobalBounds())){
-					Crawler_alive[i]=false;
-					bullet_active=false;
-					score+=100;
-					break;
-				}
-			}
-			for(int i=0; i<5; i++){
-				if(BlueJumping_alive[i]==false || currentScreen!=BlueJumping_screen[i])
-					continue;
-				if(Bullet.getGlobalBounds().intersects(BlueJumpingSprite[i].getGlobalBounds())){
-					BlueJumping_alive[i]=false;
-					bullet_active=false;
-					score+=100;
-					break;
-				}
-			}
-			for(int i=0; i<CatCount; i++){
-				if(Cat_alive[i]==false || currentScreen!=Cat_screen[i] || currentLevel!=Cat_level[i])
-					continue;
-				if(Bullet.getGlobalBounds().intersects(catHitBox(Cat_x[i], Cat_y[i], catW, catH, Cat_state[i]))){
-					Cat_alive[i]=false;
-					bullet_active=false;
-					score+=100;
-					break;
-				}
-			}
-		}
-		if(ammoMagnum<=0){
-			bullet_active=false;
-			ammoMagnum=0;
-		}
+                  if(bullet_active==true){
+                          if(bullet_right)
+                                          bullet_x+=bullet_speed*deltaTime;
+                          else
+                                          bullet_x-=bullet_speed*deltaTime;
+                          if (bullet_x<-100 || bullet_x>screen_x+100)
+                                    bullet_active=false;
+                          Bullet.setPosition(bullet_x, bullet_y);
+                          for(int i=0; i<4; i++){
+                                    if(Crawler_alive[i]==false || currentScreen!=Crawler_screen[i])
+                                                continue;
+                                    if(Bullet.getGlobalBounds().intersects(CrawlerSprite[i].getGlobalBounds())){
+                                                Crawler_alive[i]=false;
+                                                bullet_active=false;
+                                                score+=100;
+                                                break;
+                                    }
+                          }
+                          for(int i=0; i<5; i++){
+                                    if(BlueJumping_alive[i]==false || currentScreen!=BlueJumping_screen[i])
+                                                continue;
+                                    if(Bullet.getGlobalBounds().intersects(BlueJumpingSprite[i].getGlobalBounds())){
+                                                BlueJumping_alive[i]=false;
+                                                bullet_active=false;
+                                                score+=100;
+                                                break;
+                                    }
+                          }
+                  }
+                   if(ammoMagnum<=0){
+                          bullet_active=false;
+                          ammoMagnum=0;
+                  }
                   
 		if(attackPressed==true && currentWeapon==2 && generade_active==false && generade==false && grenades>0){
 			generade=true;
@@ -1435,6 +1418,7 @@ int main()
 			}
 			else if (currentLevel < NUM_LEVELS - 1)
 			{
+			        score+=1000;
 				currentLevel++; // next level, first screen
 				currentScreen = 0;
 				player_x = 0;
@@ -1555,23 +1539,20 @@ int main()
 			}
 		}
 		window.draw(PlayerSprite);
-		for(int i=0; i<4; i++)
-			if(currentScreen==Crawler_screen[i] && Crawler_alive[i]){
-				window.draw(CrawlerSprite[i]);}
-		for(int i=0; i<5; i++)
-			if(currentScreen==BlueJumping_screen[i] && BlueJumping_alive[i])
-				window.draw(BlueJumpingSprite[i]);
-		for(int i=0; i<CatCount; i++)
-			if(Cat_alive[i] && currentScreen==Cat_screen[i] && currentLevel==Cat_level[i])
-				window.draw(CatSprite[i]);
-		if(bullet_active){
-			Bullet.setPosition(bullet_x, bullet_y);
-			window.draw(Bullet);
-		}
-		if(generade_active){
-			Generade.setPosition(generade_x, generade_y);
-			window.draw(Generade);
-		}
+        for(int i=0; i<4; i++)
+	                  if(currentScreen==Crawler_screen[i] && Crawler_alive[i]){
+		                    window.draw(CrawlerSprite[i]);}
+	      for(int i=0; i<5; i++)
+		          if(currentScreen==BlueJumping_screen[i] && BlueJumping_alive[i])
+		                    window.draw(BlueJumpingSprite[i]);
+		  if(bullet_active){
+		                    Bullet.setPosition(bullet_x, bullet_y);
+                                    window.draw(Bullet);
+                  }
+                  if(generade_active){
+                                    Generade.setPosition(generade_x, generade_y);
+                                    window.draw(Generade);
+                  }
 		
 		// ===== FOOTER UPDATE =====
 		int timeLeft = getTimeLeft(gameClock, totalLevelTime);
@@ -1608,7 +1589,8 @@ int main()
 			loseLife(health, lives, maxHealth);
 			gameClock.restart();
 		}
-
+                level=currentLevel+1;
+                stage=currentScreen+1;
 		// Draw the footer in its own bottom viewport, above all game objects.
 		window.setView(hudView);
 		draw_hud(window, hudTex, screen_x, screen_y, hudHeight, score, timeLeft, lives, health, maxHealth, enemyHealth, maxEnemyHealth, level, stage, currentWeapon, ammoMagnum, grenades, ringCount);
